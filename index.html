@@ -1,0 +1,3655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>南方科技大学 · 探索新起点</title>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --bg:       #fafbfc;
+      --surface:  #ffffff;
+      --text:     #1e293b;
+      --heading:  #0f172a;
+      --muted:    #64748b;
+      --gold:     #b8860b;
+      --gold-bright: #d49a2a;
+      --gold-light: #fef3c7;
+      --blue:     #2563eb;
+      --cyan:     #0891b2;
+      --green:    #059669;
+      --red:      #dc2626;
+      --border:   #e2e8f0;
+      --shadow:   0 4px 24px rgba(0,0,0,0.06);
+      --shadow-lg:0 12px 48px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        linear-gradient(115deg, rgba(184,134,11,0.08), transparent 32%, rgba(8,145,178,0.08) 64%, transparent),
+        radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(212,154,42,0.18), transparent 26rem);
+      mix-blend-mode: multiply;
+      opacity: 0.8;
+    }
+
+    .spotlight-cursor {
+      position: fixed;
+      width: 14rem; height: 14rem;
+      left: 0; top: 0; z-index: 9999;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(212,154,42,0.2), rgba(37,99,235,0.08) 42%, transparent 70%);
+      filter: blur(10px);
+      opacity: 0;
+      mix-blend-mode: screen;
+    }
+
+    ::-webkit-scrollbar { width:4px; }
+    ::-webkit-scrollbar-track { background:transparent; }
+    ::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:2px; }
+
+    /* ========== LOADING ========== */
+    #loader {
+      position: fixed; inset: 0; z-index: 10000;
+      background: #fff;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      transition: opacity 0.6s, visibility 0.6s;
+    }
+    #loader.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+    #loader .loader-ring {
+      width: 56px; height: 56px;
+      border: 2px solid #e2e8f0;
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 1.5rem;
+    }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    #loader p { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.15em; }
+
+    /* ========== NAV ========== */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index: 100;
+      padding: 1.5rem 3rem;
+      display: flex; justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 2px 30px rgba(0,0,0,0.06);
+      padding: 0.9rem 3rem;
+    }
+    nav .logo {
+      font-weight: 800; font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      color: #000;
+      text-decoration: none; display: inline-block;
+    }
+    nav .logo span { color: var(--gold); }
+    nav .nav-links { display: flex; gap: 2rem; }
+    nav .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav .nav-links a:hover { color: var(--gold); }
+    nav .nav-ext { color: var(--gold) !important; font-weight: 600; }
+
+    /* ========== HERO ========== */
+    .hero {
+      height: 100vh; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(170deg, #f8fafc 0%, #eff6ff 30%, #fefce8 70%, #fafbfc 100%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: -20%;
+      z-index: 1; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(184,134,11,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(8,145,178,0.08) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at center, #000 0%, transparent 68%);
+      opacity: 0.7;
+      transform: perspective(900px) rotateX(64deg) translateY(18%);
+      transform-origin: center bottom;
+      animation: gridDrift 11s linear infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      z-index: 1; pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 24%, rgba(212,154,42,0.22), transparent 24rem),
+        radial-gradient(circle at 82% 72%, rgba(8,145,178,0.18), transparent 28rem);
+      mix-blend-mode: multiply;
+    }
+    #hero-canvas { position: absolute; inset:0; z-index:0; pointer-events: none; }
+    .hero-content { position: relative; z-index:2; text-align: center; padding: 2rem; }
+    .hero-content .tagline {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      border-radius: 100px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      background: var(--gold-light);
+    }
+    .hero-content h1 {
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--heading);
+      margin-bottom: 1rem;
+      transform-style: preserve-3d;
+    }
+    .hero-content h1 .line { display: block; }
+    .hero-title-link {
+      text-decoration: none;
+      display: block;
+      transition: transform 0.3s;
+      color: #000;
+    }
+    .hero-title-link:hover { transform: scale(1.02); }
+    .hero-content h1 .line.gold {
+      background: linear-gradient(135deg, #b8860b, #d49a2a, #f0c96d, #d49a2a, #b8860b);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 5s ease infinite;
+    }
+    @keyframes goldShimmer {
+      0%,100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .hero-content .subtitle {
+      font-size: 1.25rem; color: var(--muted);
+      max-width: 560px; margin: 0 auto 2rem;
+    }
+    .hero-btn {
+      display: inline-block;
+      padding: 0.75rem 2.2rem;
+      border: 2px solid var(--gold);
+      border-radius: 100px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      transition: all 0.3s;
+      background: transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.65), transparent);
+      transform: translateX(-140%);
+      animation: ctaSweep 3.2s ease-in-out infinite;
+    }
+
+    @keyframes gridDrift {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 56px 56px, 56px 56px; }
+    }
+    @keyframes ctaSweep {
+      0%, 35% { transform: translateX(-140%); }
+      72%, 100% { transform: translateX(140%); }
+    }
+    .hero-btn:hover {
+      background: var(--gold);
+      color: #fff;
+      box-shadow: 0 0 30px rgba(212,168,83,0.3);
+    }
+    .hero-content .scroll-indicator {
+      position: absolute; bottom: -8rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      gap: 10px; color: var(--muted);
+      font-size: 0.7rem; letter-spacing: 0.2em;
+    }
+    .hero-content .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      transform-origin: top;
+    }
+
+    /* ========== INTRO ========== */
+    .intro {
+      position: relative; max-width: 100%;
+      padding: 8rem 2rem 4rem; text-align: center;
+      background: url("https://commons.wikimedia.org/wiki/Special:FilePath/Arial%20PANO%20of%20Southern%20University%20of%20Science%20and%20Technology.jpg?width=1600") center/cover no-repeat fixed;
+    }
+    .intro::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: rgba(255,246,230,0.88);
+    }
+    .intro > * { position: relative; z-index: 1; }
+    .intro h2 {
+      font-size: 2.8rem; font-weight: 800;
+      line-height: 1.2; margin-bottom: 1.5rem;
+      color: var(--heading);
+    }
+    .intro h2 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .intro .lead {
+      font-size: 1.2rem; color: var(--muted);
+      line-height: 1.8; max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ========== STATS ========== */
+    .stats-strip {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 100%; margin: 0;
+      padding: 5rem 2rem; gap: 1.5rem;
+      background: url("https://commons.wikimedia.org/wiki/Special:FilePath/College%20of%20Science%20Building%20of%20Southern%20University%20of%20Science%20and%20Technology%20202205.jpg?width=1600") center/cover no-repeat fixed;
+    }
+    .stats-strip::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: rgba(255,255,255,0.88);
+    }
+    .stats-strip > * { position: relative; z-index: 1; }
+    .stat-card {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .stat-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+    .stat-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 20%; right: 20%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .stat-card .stat-num {
+      font-size: 3.2rem; font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--heading);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-card .stat-unit {
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--gold);
+    }
+    .stat-card .stat-label {
+      color: var(--muted); font-size: 0.9rem;
+      margin-top: 0.6rem;
+    }
+
+    /* ========== BIG PIN — 双一流 ========== */
+    .big-pin {
+      height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      background: linear-gradient(180deg, #f8fafc 0%, #fefce8 50%, #f8fafc 100%);
+      position: relative; overflow: visible;
+    }
+    .big-pin-text {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 0;
+      will-change: transform;
+    }
+    .bp-line {
+      display: block;
+      font-weight: 900;
+      color: var(--heading);
+      letter-spacing: -0.03em;
+    }
+    .bp-line:first-child { font-size: 2rem; color: var(--muted); }
+    .bp-giant {
+      font-size: clamp(8rem, 18vw, 16rem);
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright), #fef3c7, var(--gold));
+      background-size: 300% 300%;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 4s ease infinite;
+      line-height: 1.15;
+      padding: 0.1em 0;
+    }
+    .bp-line:last-child { font-size: 2rem; color: var(--muted); margin-top: 0.5rem; }
+    .bp-sub {
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    /* ========== FEATURES — HORIZONTAL SLIDE-IN ========== */
+    .features-vertical {
+      position: relative; max-width: 100%;
+      padding: 6rem 2rem;
+      background: url("https://commons.wikimedia.org/wiki/Special:FilePath/Night%20of%20SUSTech.jpg?width=1600") center/cover no-repeat fixed;
+    }
+    .features-vertical::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(180deg, rgba(239,246,255,0.92), rgba(240,253,244,0.92), rgba(248,250,252,0.94));
+    }
+    .features-vertical > * { position: relative; z-index: 1; }
+    .features-vertical h2 {
+      text-align: center; font-size: 2.5rem; font-weight: 800;
+      color: var(--heading); margin-bottom: 0.5rem;
+    }
+    .features-vertical .section-sub {
+      text-align: center; color: var(--muted);
+      margin-bottom: 5rem; font-size: 1.1rem;
+    }
+    .feature-block {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 3rem;
+      align-items: center;
+      background: var(--surface);
+      border-radius: 28px;
+      padding: 3.5rem 3rem;
+      margin-bottom: 3rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: box-shadow 0.4s;
+      transform-style: preserve-3d;
+      perspective: 800px;
+    }
+    .feature-block:hover {
+      box-shadow: var(--shadow-lg);
+    }
+    .feature-block .f-num {
+      font-size: 5rem; font-weight: 900;
+      line-height: 1; text-align: center;
+      user-select: none;
+    }
+    .feature-block .f-icon {
+      font-size: 3.5rem;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    /* alternating number colors */
+    .feature-block:nth-of-type(1) .f-num { color: #d49a2a; }
+    .feature-block:nth-of-type(2) .f-num { color: #3b82f6; }
+    .feature-block:nth-of-type(3) .f-num { color: #10b981; }
+    .feature-block:nth-of-type(4) .f-num { color: #ec4899; }
+    .feature-block h3 {
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--heading); margin-bottom: 0.5rem;
+    }
+    .feature-block h3 a {
+      color: inherit; text-decoration: none;
+      transition: color 0.3s;
+    }
+    .feature-block h3 a:hover { color: var(--gold); }
+    .feature-block p {
+      color: var(--muted); line-height: 1.8;
+      font-size: 1.05rem;
+    }
+    .feature-block .f-tag {
+      display: inline-block;
+      padding: 0.25rem 0.9rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+    }
+    .tag-academy { background:#fef3c7; color:#92400e; }
+    .tag-research { background:#dbeafe; color:#1e40af; }
+    .tag-global { background:#d1fae5; color:#065f46; }
+    .tag-innovation { background:#fce7f3; color:#9d174d; }
+
+    /* ========== COLLEGES ========== */
+    .colleges {
+      position: relative; max-width: 100%;
+      padding: 8rem 2rem;
+      background: url("https://commons.wikimedia.org/wiki/Special:FilePath/Lakeside%20living%20area%20of%20SUSTech%20in%20the%20dusk.jpg?width=1600") center/cover no-repeat fixed;
+    }
+    .colleges::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(180deg, rgba(248,250,252,0.9), rgba(254,252,232,0.9), rgba(254,242,242,0.92));
+    }
+    .colleges > * { position: relative; z-index: 1; }
+    .colleges h2 {
+      text-align: center; font-size: 2.5rem; font-weight: 800;
+      color: var(--heading); margin-bottom: 1rem;
+    }
+    .colleges .section-sub {
+      text-align: center; color: var(--muted);
+      margin-bottom: 4rem; font-size: 1.1rem;
+    }
+    .colleges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .college-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 2.2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: box-shadow 0.4s, transform 0.3s;
+      text-decoration: none; color: inherit;
+      display: block;
+      transform-style: preserve-3d; perspective: 800px;
+    }
+    .college-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+    .college-card .card-num {
+      font-size: 4rem; font-weight: 900;
+      color: #f1f5f9;
+      position: absolute;
+      top: 0.5rem; right: 1.2rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .college-card h4 {
+      font-size: 1.3rem; margin-bottom: 0.5rem;
+      color: var(--heading); position: relative;
+    }
+    .college-card p {
+      color: var(--muted); font-size: 0.95rem;
+      line-height: 1.7; position: relative;
+    }
+    .college-card .card-accent {
+      width: 40px; height: 3px;
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+
+    /* ========== QUOTE ========== */
+    .quote-section {
+      height: 70vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #fefce8, #f8fafc, #eff6ff);
+    }
+    .quote-section .quote-bg {
+      position: absolute; inset: 0;
+      opacity: 0.04; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15rem; font-weight: 900;
+      color: #b8860b; user-select: none;
+    }
+    .quote-section .quote-content {
+      position: relative; z-index: 1;
+      text-align: center; max-width: 700px;
+      padding: 2rem;
+    }
+    .quote-section .quote-mark {
+      font-size: 5rem; line-height: 1;
+      color: var(--gold); font-family: serif;
+      margin-bottom: 0.5rem;
+    }
+    .quote-section blockquote {
+      font-size: 1.8rem; font-weight: 700;
+      color: var(--heading);
+      line-height: 1.5; margin-bottom: 1.5rem;
+    }
+    .quote-section .attribution {
+      color: var(--muted); font-size: 0.95rem;
+    }
+
+    /* ========== MOTTO REVEAL ========== */
+    .motto-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      background: url("https://commons.wikimedia.org/wiki/Special:FilePath/Sunset%20of%20Shenzhen%20Southern%20University%20of%20Science%20and%20Technology%20Campus.jpg?width=1600") center/cover no-repeat fixed;
+    }
+    .motto-section::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: rgba(255,255,255,0.65);
+    }
+    .motto-section > * { position: relative; z-index: 1; }
+    .motto-section .char {
+      display: inline-block;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      color: #000;
+    }
+    .motto-section .motto-label {
+      color: #444; font-size: 1rem;
+      text-transform: uppercase; letter-spacing: 0.2em;
+    }
+
+    /* ========== TIMELINE ========== */
+    .timeline-strip {
+      position: relative; max-width: 100%;
+      min-height: 60vh;
+      display: flex; align-items: center; justify-content: center; gap: 5rem;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    }
+    .timeline-strip .gold-line {
+      position: absolute; top: 50%; left: 10%; right: 10%;
+      height: 1px; z-index: 1;
+      background: linear-gradient(to right, transparent, var(--gold-bright), transparent);
+    }
+    .timeline-strip::before {
+      content: '';
+      position: absolute; top: 50%; left: 5%; right: 5%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .timeline-item {
+      text-align: center; position: relative;
+      padding: 0 1rem;
+    }
+    .timeline-item .year {
+      font-size: 2.2rem; font-weight: 900;
+      color: var(--gold-bright);
+      margin-bottom: 0.5rem;
+    }
+    .timeline-item .event {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .timeline-item .event strong {
+      display: block;
+      color: #e2e8f0;
+      font-size: 1.1rem;
+      margin-bottom: 0.15rem;
+    }
+    .timeline-item .event span {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+    .timeline-item .event small {
+      display: block;
+      color: #64748b;
+      font-size: 0.8rem;
+      margin-top: 0.15rem;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      text-align: center; padding: 4rem 2rem;
+      color: #64748b; font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      background: #0f172a;
+    }
+    footer .heart { color: #f472b6; }
+    footer .sustech {
+      font-weight: 700; color: var(--gold-bright);
+      font-size: 1rem; margin-bottom: 0.5rem;
+    }
+    footer .sustech a { color: inherit; }
+    footer .heart {
+      color: var(--red);
+      display: inline-block;
+    }
+
+    /* ========== CAMPUS GALLERY ========== */
+    .gallery-section {
+      padding: 8rem 2rem;
+      max-width: 1280px; margin: 0 auto;
+      position: relative;
+      perspective: 1400px;
+    }
+    .gallery-section::before {
+      content: '';
+      position: absolute;
+      left: 50%; top: 6rem;
+      width: min(86vw, 1100px); height: 72%;
+      transform: translateX(-50%);
+      border-radius: 48px;
+      pointer-events: none;
+      background:
+        linear-gradient(135deg, rgba(212,154,42,0.16), transparent 36%, rgba(8,145,178,0.14)),
+        repeating-linear-gradient(90deg, rgba(15,23,42,0.04) 0 1px, transparent 1px 86px);
+      filter: blur(0);
+      opacity: 0.72;
+    }
+    .gallery-section h2 {
+      text-align: center; font-size: 2.5rem; font-weight: 800;
+      color: var(--heading); margin-bottom: 1rem;
+    }
+    .gallery-section .section-sub {
+      text-align: center; color: var(--muted);
+      margin-bottom: 4rem; font-size: 1.1rem;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 280px 280px;
+      gap: 1.2rem;
+      position: relative;
+      z-index: 1;
+      transform-style: preserve-3d;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(15,23,42,0.14);
+      cursor: pointer;
+      isolation: isolate;
+      transform-style: preserve-3d;
+      will-change: transform, filter;
+      background: #0f172a;
+    }
+    .gallery-item::before {
+      content: '';
+      position: absolute; inset: 0;
+      z-index: 2; pointer-events: none;
+      border: 1px solid rgba(255,255,255,0.32);
+      border-radius: inherit;
+      background:
+        linear-gradient(120deg, rgba(255,255,255,0.22), transparent 35%, transparent 65%, rgba(255,255,255,0.12)),
+        radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.32), transparent 13rem);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: auto 1rem 1rem 1rem;
+      height: 42%;
+      z-index: 1;
+      background: linear-gradient(to top, rgba(0,0,0,0.82), transparent);
+      pointer-events: none;
+    }
+    .gallery-item:hover::before { opacity: 1; }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: none;
+      will-change: transform, filter;
+    }
+    .gallery-item .g-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.78), transparent);
+      color: #fff;
+      transform: translateY(0);
+      transition: transform 0.3s;
+      z-index: 3;
+    }
+    .gallery-item .g-caption h4 {
+      font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem;
+    }
+    .gallery-item .g-caption p {
+      font-size: 0.8rem; opacity: 0.8;
+    }
+    .gallery-item.wide { grid-column: span 2; }
+
+    .gallery-item.is-active {
+      z-index: 6;
+      box-shadow: 0 34px 80px rgba(15,23,42,0.28), 0 0 34px rgba(212,154,42,0.22);
+    }
+
+    /* ========== SCHOOLS ========== */
+    .schools-section {
+      position: relative;
+      padding: 8rem 2rem;
+      background: url("https://commons.wikimedia.org/wiki/Special:FilePath/Faculty%20Research%20Building%202%20of%20the%20SUSTech1.jpg?width=1600") center/cover no-repeat fixed;
+    }
+    .schools-section::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(180deg, rgba(250,245,255,0.9), rgba(248,250,252,0.92), rgba(254,252,232,0.92));
+    }
+    .schools-inner { position: relative; z-index: 1; }
+    .schools-inner {
+      max-width: 1200px; margin: 0 auto;
+    }
+    .schools-section h2 {
+      text-align: center; font-size: 2.5rem; font-weight: 800;
+      color: var(--heading); margin-bottom: 1rem;
+    }
+    .schools-section .section-sub {
+      text-align: center; color: var(--muted);
+      margin-bottom: 4rem; font-size: 1.1rem;
+    }
+    .schools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .school-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: box-shadow 0.3s, transform 0.3s;
+      position: relative;
+      transform-style: preserve-3d; perspective: 800px;
+    }
+    .school-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .school-card:nth-child(1)::before { background: linear-gradient(to right, #d49a2a, #f0c96d); }
+    .school-card:nth-child(2)::before { background: linear-gradient(to right, #2563eb, #60a5fa); }
+    .school-card:nth-child(3)::before { background: linear-gradient(to right, #059669, #34d399); }
+    .school-card:nth-child(4)::before { background: linear-gradient(to right, #dc2626, #f87171); }
+    .school-card:nth-child(5)::before { background: linear-gradient(to right, #7c3aed, #a78bfa); }
+    .school-card:nth-child(6)::before { background: linear-gradient(to right, #0891b2, #22d3ee); }
+    .school-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+    .school-card .s-icon {
+      font-size: 2.5rem; margin-bottom: 1rem;
+    }
+    .school-card h4 {
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--heading); margin-bottom: 0.4rem;
+    }
+    .school-card h4 a {
+      color: inherit; text-decoration: none;
+      transition: color 0.3s;
+    }
+    .school-card h4 a:hover {
+      color: var(--gold);
+    }
+    .school-card p {
+      color: var(--muted); font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* ========== LIGHTBOX ========== */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 10000;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(212,154,42,0.16), transparent 30rem),
+        rgba(4,7,14,0.94);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden;
+      backdrop-filter: blur(18px);
+    }
+    .lightbox.open { visibility: visible; }
+    .lightbox img {
+      max-width: 90vw; max-height: 85vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.62), 0 0 0 1px rgba(255,255,255,0.14);
+      transform: scale(0.88);
+      will-change: transform, opacity;
+    }
+    .lightbox .lb-close {
+      position: absolute; top: 1.5rem; right: 2rem;
+      font-size: 2.5rem; color: #fff;
+      cursor: pointer; z-index: 2;
+      line-height: 1; opacity: 0.7;
+      transition: opacity 0.3s;
+      background: none; border: none;
+    }
+    .lightbox .lb-close:hover { opacity: 1; }
+    .lightbox .lb-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      font-size: 3rem; color: #fff;
+      cursor: pointer; z-index: 2;
+      opacity: 0.5; transition: opacity 0.3s;
+      background: none; border: none;
+      padding: 1rem; user-select: none;
+    }
+    .lightbox .lb-nav:hover { opacity: 1; }
+    .lightbox .lb-prev { left: 1rem; }
+    .lightbox .lb-next { right: 1rem; }
+    .lightbox .lb-counter {
+      position: absolute; bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem; z-index: 2;
+    }
+    .lightbox .lb-caption {
+      position: absolute; bottom: 3.5rem; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.85);
+      font-size: 1rem; z-index: 2;
+      text-align: center;
+      max-width: 80vw;
+    }
+    .gallery-item { cursor: pointer; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ========== FLOATING ORBS ========== */
+    .orb {
+      position: fixed; border-radius: 50%;
+      filter: blur(80px); opacity: 0.15;
+      pointer-events: none; z-index: 0;
+      will-change: transform;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #3b82f6, transparent);
+      top: -10%; left: -5%;
+      animation: orbFloat1 20s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #10b981, transparent);
+      top: 40%; right: -8%;
+      animation: orbFloat2 25s ease-in-out infinite;
+    }
+    .orb-3 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, #d49a2a, transparent);
+      bottom: 10%; left: 30%;
+      animation: orbFloat3 22s ease-in-out infinite;
+    }
+    .orb-4 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #ec4899, transparent);
+      top: 60%; left: -6%;
+      animation: orbFloat1 18s ease-in-out infinite reverse;
+    }
+    @keyframes orbFloat1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(60px, -40px) scale(1.1); }
+      50% { transform: translate(-20px, 50px) scale(0.9); }
+      75% { transform: translate(-50px, -30px) scale(1.05); }
+    }
+    @keyframes orbFloat2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-70px, 30px) scale(1.15); }
+      66% { transform: translate(40px, -50px) scale(0.85); }
+    }
+    @keyframes orbFloat3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(50px, 40px) scale(1.1); }
+      50% { transform: translate(-40px, -20px) scale(0.9); }
+      75% { transform: translate(-30px, -50px) scale(1.08); }
+    }
+
+    /* ========== RESEARCH ========== */
+    .research-section {
+      position: relative; max-width: 100%;
+      padding: 8rem 2rem;
+      background: url("https://commons.wikimedia.org/wiki/Special:FilePath/Shenzhen%20Southern%20University%20of%20Science%20and%20Technology%20Campus%20(3).jpg?width=1600") center/cover no-repeat fixed;
+    }
+    .research-section::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(180deg, rgba(255,241,242,0.9), rgba(248,250,252,0.92), rgba(239,246,255,0.92));
+    }
+    .research-section > * { position: relative; z-index: 1; }
+    .research-section h2 {
+      text-align: center; font-size: 2.5rem; font-weight: 800;
+      color: var(--heading); margin-bottom: 1rem;
+    }
+    .research-section .section-sub { text-align: center; color: var(--muted); margin-bottom: 4rem; }
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .research-card {
+      position: relative;
+      background: #fff;
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .research-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .research-card .r-glow {
+      position: absolute; width: 200px; height: 200px;
+      border-radius: 50%; filter: blur(60px); opacity: 0.12;
+      top: -40px; right: -40px; pointer-events: none;
+    }
+    .r-g1 { background: #d49a2a; }
+    .r-g2 { background: #3b82f6; }
+    .r-g3 { background: #10b981; }
+    .r-g4 { background: #ec4899; }
+    .research-card .r-tag {
+      display: inline-block;
+      padding: 0.25rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+      background: #f1f5f9; color: var(--muted);
+    }
+    .research-card h3 { font-size: 1.4rem; font-weight: 700; color: var(--heading); margin-bottom: 0.6rem; }
+    .research-card p { color: var(--muted); line-height: 1.8; font-size: 0.95rem; }
+
+    /* ========== CAMPUS LIFE ========== */
+    .life-section {
+      position: relative; max-width: 100%;
+      padding: 8rem 2rem;
+      background: url("https://commons.wikimedia.org/wiki/Special:FilePath/Arial%20PANO%20of%20Southern%20University%20of%20Science%20and%20Technology.jpg?width=1600") center/cover no-repeat fixed;
+    }
+    .life-section::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: rgba(15,23,42,0.55);
+    }
+    .life-section > * { position: relative; z-index: 1; }
+    .life-section h2 {
+      text-align: center; font-size: 2.5rem; font-weight: 800;
+      color: #fff; margin-bottom: 1rem;
+    }
+    .life-section .section-sub { text-align: center; color: rgba(255,255,255,0.75); margin-bottom: 4rem; }
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .life-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.3s, box-shadow 0.3s;
+      transform-style: preserve-3d; perspective: 800px;
+    }
+    .life-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .life-card .life-img {
+      width: 80px; height: 80px;
+      border-radius: 20px;
+      margin: 0 auto 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+    }
+    .life-card h4 { font-size: 1.1rem; font-weight: 700; color: var(--heading); margin-bottom: 0.5rem; }
+    .life-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ========== SCROLL PROGRESS ========== */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(to right, var(--gold), var(--blue), var(--green));
+      z-index: 10001; width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* ========== SECTION HEADING STYLES ========== */
+    /* Each section h2 has its own typographic personality */
+
+    .intro h2 {
+      font-size: 3rem; font-weight: 900;
+      background: linear-gradient(135deg, #0f172a, #b8860b);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .intro h2 em {
+      -webkit-text-fill-color: var(--gold);
+      font-style: normal;
+    }
+
+    .features-vertical h2 {
+      background: linear-gradient(135deg, #1e3a5f, #2563eb, #1e3a5f);
+      background-size: 200% 200%;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 5s ease infinite;
+      font-weight: 900; letter-spacing: -0.02em;
+    }
+
+    .colleges h2 {
+      font-weight: 900; letter-spacing: 0.05em;
+      color: var(--heading);
+      text-shadow: 2px 2px 0 rgba(212,168,83,0.2);
+    }
+
+    .gallery-section h2 {
+      font-weight: 900; color: var(--heading);
+      letter-spacing: 0.05em;
+    }
+
+    .schools-section h2 {
+      font-weight: 900; letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #6d28d9, #7c3aed, #a78bfa);
+      background-size: 200%;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .research-section h2 {
+      font-weight: 900; color: var(--heading);
+      letter-spacing: -0.02em;
+      position: relative; display: inline-block;
+      left: 50%; transform: translateX(-50%);
+    }
+    .research-section h2::after {
+      content: '';
+      position: absolute; bottom: -10px; left: 15%; right: 15%;
+      height: 4px; border-radius: 2px;
+      background: linear-gradient(to right, transparent, var(--red), var(--gold), transparent);
+    }
+
+    .life-section h2 {
+      font-weight: 900; color: #fff;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    /* ========== IMPERIAL ENTERPRISE MODE ========== */
+    :root {
+      --bg: #101827;
+      --surface: rgba(20,28,44,0.78);
+      --text: #dbe5f0;
+      --heading: #f8fafc;
+      --muted: #a9b8cb;
+      --gold: #c99a32;
+      --gold-bright: #f4c86a;
+      --gold-light: rgba(244,200,106,0.12);
+      --border: rgba(244,200,106,0.18);
+      --shadow: 0 18px 60px rgba(0,0,0,0.28);
+      --shadow-lg: 0 32px 90px rgba(0,0,0,0.42);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 8%, rgba(201,154,50,0.17), transparent 30rem),
+        radial-gradient(circle at 82% 24%, rgba(8,145,178,0.16), transparent 33rem),
+        linear-gradient(180deg, #101827 0%, #182235 38%, #101827 100%);
+    }
+
+    .imperial-atmosphere,
+    .imperial-frame,
+    .imperial-scanline {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    .imperial-atmosphere {
+      z-index: 2;
+      opacity: 0.55;
+      background:
+        linear-gradient(90deg, transparent 0 7%, rgba(244,200,106,0.08) 7.08%, transparent 7.18% 92.8%, rgba(244,200,106,0.08) 92.9%, transparent 93%),
+        repeating-linear-gradient(90deg, transparent 0 119px, rgba(255,255,255,0.025) 120px 121px);
+      mix-blend-mode: screen;
+    }
+    .imperial-frame {
+      z-index: 9998;
+      border: 1px solid rgba(244,200,106,0.16);
+      margin: 1rem;
+      box-shadow: inset 0 0 42px rgba(244,200,106,0.05);
+    }
+    .imperial-frame::before,
+    .imperial-frame::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 11vh;
+      background: linear-gradient(to bottom, rgba(2,4,10,0.86), transparent);
+    }
+    .imperial-frame::before { top: 0; }
+    .imperial-frame::after {
+      bottom: 0;
+      transform: rotate(180deg);
+    }
+    .imperial-scanline {
+      z-index: 9997;
+      opacity: 0.42;
+      background: linear-gradient(to bottom, transparent, rgba(244,200,106,0.18), transparent);
+      height: 18vh;
+      inset: auto 0 auto 0;
+      mix-blend-mode: screen;
+      transform: translateY(-25vh);
+      animation: imperialScan 7s ease-in-out infinite;
+    }
+    .imperial-curtain {
+      position: fixed;
+      top: 0; bottom: 0;
+      width: 50vw;
+      z-index: 10002;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(244,200,106,0.08), transparent 22%),
+        linear-gradient(180deg, #02040a, #090d18);
+      box-shadow: inset 0 0 60px rgba(244,200,106,0.08);
+    }
+    .imperial-curtain.left { left: 0; transform-origin: left center; }
+    .imperial-curtain.right {
+      right: 0;
+      transform-origin: right center;
+      background:
+        linear-gradient(270deg, rgba(244,200,106,0.08), transparent 22%),
+        linear-gradient(180deg, #02040a, #090d18);
+    }
+
+    @keyframes imperialScan {
+      0%, 28% { transform: translateY(-25vh); opacity: 0; }
+      42% { opacity: 0.5; }
+      76%, 100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    nav {
+      background: linear-gradient(90deg, rgba(7,9,17,0.78), rgba(11,16,32,0.46), rgba(7,9,17,0.78));
+      border-bottom: 1px solid rgba(244,200,106,0.16);
+      backdrop-filter: blur(18px);
+    }
+    nav.scrolled {
+      background: rgba(7,9,17,0.9);
+      box-shadow: 0 16px 60px rgba(0,0,0,0.32);
+    }
+    nav .logo,
+    nav .nav-links a { color: rgba(248,250,252,0.82); }
+
+    .hero {
+      background:
+        radial-gradient(circle at 50% 46%, rgba(244,200,106,0.18), transparent 26rem),
+        radial-gradient(circle at 18% 24%, rgba(37,99,235,0.22), transparent 30rem),
+        linear-gradient(135deg, #0d1422 0%, #172238 48%, #151102 100%);
+    }
+    #hero-canvas { opacity: 0.72; mix-blend-mode: screen; }
+    .hero-content .tagline {
+      border-color: rgba(244,200,106,0.5);
+      color: var(--gold-bright);
+      background: rgba(244,200,106,0.08);
+      box-shadow: inset 0 0 28px rgba(244,200,106,0.08), 0 0 40px rgba(244,200,106,0.12);
+    }
+    .hero-content h1 .line:not(.gold) {
+      color: #f8fafc;
+      text-shadow: 0 0 32px rgba(244,200,106,0.16);
+    }
+    .hero-content .subtitle { color: rgba(226,232,240,0.72); }
+    .hero-btn {
+      background: rgba(244,200,106,0.08);
+      box-shadow: inset 0 0 24px rgba(244,200,106,0.08), 0 18px 52px rgba(0,0,0,0.24);
+    }
+
+    .intro,
+    .stats-strip,
+    .colleges,
+    .schools-section,
+    .research-section,
+    .life-section {
+      background-attachment: fixed;
+    }
+    .intro::before,
+    .stats-strip::before,
+    .colleges::before,
+    .schools-section::before,
+    .research-section::before,
+    .life-section::before {
+      background:
+        linear-gradient(180deg, rgba(14,21,34,0.58), rgba(14,21,34,0.76)),
+        radial-gradient(circle at 50% 10%, rgba(244,200,106,0.16), transparent 36rem);
+    }
+
+    .intro h2,
+    .features-vertical h2,
+    .colleges h2,
+    .gallery-section h2,
+    .schools-section h2,
+    .research-section h2,
+    .life-section h2 {
+      -webkit-text-fill-color: unset;
+      background: none;
+      color: #f8fafc;
+      text-shadow: 0 0 34px rgba(244,200,106,0.16);
+    }
+    .intro .lead,
+    .section-sub,
+    .colleges .section-sub,
+    .schools-section .section-sub,
+    .research-section .section-sub {
+      color: rgba(203,213,225,0.76);
+    }
+
+    .stat-card,
+    .intel-card,
+    .matrix-panel,
+    .feature-block,
+    .college-card,
+    .school-card,
+    .research-card,
+    .life-card,
+    .shenzhen-card {
+      background:
+        linear-gradient(145deg, rgba(24,35,55,0.88), rgba(15,23,42,0.72)),
+        radial-gradient(circle at 12% 0%, rgba(244,200,106,0.11), transparent 18rem);
+      border: 1px solid rgba(244,200,106,0.18);
+      color: var(--text);
+      box-shadow: 0 18px 58px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.08);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+    .stat-card::before,
+    .intel-card::before,
+    .matrix-panel::before,
+    .feature-block::after,
+    .college-card::after,
+    .school-card::after,
+    .research-card::after,
+    .life-card::after,
+    .shenzhen-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+      background: linear-gradient(120deg, transparent 18%, rgba(244,200,106,0.22), transparent 46%);
+      transform: translateX(-120%);
+      opacity: 0;
+    }
+    .stat-card:hover::before,
+    .intel-card:hover::before,
+    .matrix-panel:hover::before,
+    .feature-block:hover::after,
+    .college-card:hover::after,
+    .school-card:hover::after,
+    .research-card:hover::after,
+    .life-card:hover::after,
+    .shenzhen-card:hover::before {
+      animation: imperialCardSweep 1.05s ease;
+    }
+    @keyframes imperialCardSweep {
+      0% { transform: translateX(-120%); opacity: 0; }
+      28% { opacity: 1; }
+      100% { transform: translateX(120%); opacity: 0; }
+    }
+    .feature-block h3,
+    .college-card h4,
+    .school-card h4,
+    .research-card h3,
+    .life-card h4 { color: #f8fafc; }
+    .feature-block p,
+    .college-card p,
+    .school-card p,
+    .research-card p,
+    .life-card p { color: rgba(203,213,225,0.72); }
+
+    .gallery-section {
+      max-width: 1380px;
+      padding-top: 10rem;
+      padding-bottom: 10rem;
+    }
+    .gallery-section h2 {
+      font-size: clamp(2.8rem, 6vw, 5.8rem);
+      line-height: 0.92;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .gallery-section .section-sub {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.86rem;
+    }
+    .gallery-grid {
+      grid-template-rows: 320px 320px;
+      gap: 1rem;
+    }
+    .gallery-item {
+      border-radius: 10px;
+      box-shadow: 0 22px 60px rgba(0,0,0,0.32), inset 0 0 0 1px rgba(244,200,106,0.12);
+    }
+    .gallery-item .g-caption {
+      padding: 1.65rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.38), transparent);
+    }
+    .gallery-item .g-caption h4 {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .scroll-progress {
+      height: 4px;
+      background: linear-gradient(to right, transparent, var(--gold), #fff2bd, var(--gold), transparent);
+      box-shadow: 0 0 18px rgba(244,200,106,0.55);
+    }
+
+    .intel-section,
+    .research-matrix-section,
+    .shenzhen-section {
+      position: relative;
+      padding: 9rem 2rem;
+      overflow: hidden;
+    }
+    .intel-section::before,
+    .research-matrix-section::before,
+    .shenzhen-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(244,200,106,0.14), transparent 26rem),
+        radial-gradient(circle at 78% 72%, rgba(8,145,178,0.14), transparent 30rem),
+        linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+    }
+    .intel-inner,
+    .research-matrix-inner,
+    .shenzhen-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .section-kicker {
+      display: block;
+      color: var(--gold-bright);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .intel-section h2,
+    .research-matrix-section h2,
+    .shenzhen-section h2 {
+      text-align: center;
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: 0.98;
+      color: #f8fafc;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+    .intel-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+      margin-top: 4rem;
+    }
+    .intel-card {
+      grid-column: span 2;
+      min-height: 180px;
+      padding: 1.5rem;
+      border: 1px solid rgba(244,200,106,0.18);
+      border-radius: 12px;
+      background:
+        linear-gradient(145deg, rgba(24,35,55,0.86), rgba(12,18,32,0.72)),
+        radial-gradient(circle at 0% 0%, rgba(244,200,106,0.12), transparent 14rem);
+      box-shadow: 0 18px 58px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.08);
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+    .intel-card.wide { grid-column: span 3; }
+    .intel-card .intel-label {
+      color: rgba(203,213,225,0.68);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .intel-card .intel-value {
+      color: #fff8dc;
+      font-size: clamp(2.2rem, 4.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 0 28px rgba(244,200,106,0.16);
+    }
+    .intel-card p {
+      margin-top: 1rem;
+      color: rgba(219,229,240,0.76);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.2rem;
+      margin-top: 4rem;
+      align-items: stretch;
+    }
+    .matrix-panel {
+      border-radius: 14px;
+      border: 1px solid rgba(244,200,106,0.18);
+      background:
+        linear-gradient(145deg, rgba(17,25,42,0.9), rgba(9,14,26,0.78)),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 56px);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.28);
+      padding: 2rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .matrix-panel h3 {
+      color: #f8fafc;
+      font-size: 1.45rem;
+      margin-bottom: 1rem;
+    }
+    .matrix-panel p {
+      color: rgba(219,229,240,0.72);
+      line-height: 1.8;
+    }
+    .matrix-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .matrix-stat {
+      padding: 1rem;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .matrix-stat strong {
+      display: block;
+      color: var(--gold-bright);
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .matrix-stat span {
+      color: rgba(203,213,225,0.72);
+      font-size: 0.82rem;
+    }
+    .matrix-list {
+      display: grid;
+      gap: 0.8rem;
+    }
+    .matrix-list li {
+      list-style: none;
+      padding: 1rem 1rem 1rem 1.2rem;
+      border-left: 2px solid rgba(244,200,106,0.55);
+      background: rgba(255,255,255,0.045);
+      color: rgba(219,229,240,0.78);
+      line-height: 1.65;
+    }
+    .shenzhen-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 4rem;
+    }
+    .shenzhen-card {
+      min-height: 220px;
+      padding: 1.4rem;
+      border-radius: 12px;
+      border: 1px solid rgba(244,200,106,0.16);
+      background: linear-gradient(145deg, rgba(24,35,55,0.82), rgba(12,18,32,0.68));
+      box-shadow: 0 18px 54px rgba(0,0,0,0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .shenzhen-card span {
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .shenzhen-card h3 {
+      color: #f8fafc;
+      margin: 1.1rem 0 0.7rem;
+      font-size: 1.25rem;
+    }
+    .shenzhen-card p {
+      color: rgba(219,229,240,0.72);
+      line-height: 1.75;
+      font-size: 0.92rem;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav .nav-links { gap: 1rem; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .colleges-grid { grid-template-columns: 1fr; }
+      .feature-block { grid-template-columns: 1fr; text-align: center; gap: 1.5rem; }
+      .feature-block .f-num { font-size: 3rem; }
+      .feature-block { transform: none !important; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .gallery-item.wide { grid-column: span 1; }
+      .schools-grid { grid-template-columns: 1fr; }
+      .research-grid { grid-template-columns: 1fr; }
+      .life-grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline-strip { flex-wrap: wrap; gap: 2rem; justify-content: center; }
+      .gold-line { display: none; }
+      .quote-section blockquote { font-size: 1.3rem; }
+      .bp-giant { font-size: 4rem !important; }
+      .bp-line:first-child, .bp-line:last-child { font-size: 1.2rem !important; }
+      .intel-grid, .matrix-grid, .shenzhen-grid { grid-template-columns: 1fr; }
+      .intel-card, .intel-card.wide { grid-column: span 1; }
+      .matrix-stats { grid-template-columns: 1fr; }
+      nav .logo {
+        gap: 0.42rem;
+        min-width: 9.4rem;
+        padding: 0.48rem 0.62rem 0.54rem 0.72rem;
+      }
+      nav .logo-cn {
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
+      }
+      nav .logo-en {
+        font-size: 0.88rem;
+        letter-spacing: 0.055em;
+      }
+    }
+
+    /* ========== PERFORMANCE + BRIGHT CAMPUS MODE ========== */
+    :root {
+      --bg: #f5f8fc;
+      --surface: rgba(255,255,255,0.88);
+      --text: #263447;
+      --heading: #0f172a;
+      --muted: #64748b;
+      --gold: #b98522;
+      --gold-bright: #d59f35;
+      --gold-light: rgba(213,159,53,0.14);
+      --border: rgba(148,163,184,0.26);
+      --shadow: 0 14px 40px rgba(15,23,42,0.08);
+      --shadow-lg: 0 22px 60px rgba(15,23,42,0.12);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 8%, rgba(213,159,53,0.14), transparent 28rem),
+        radial-gradient(circle at 86% 24%, rgba(8,145,178,0.12), transparent 30rem),
+        linear-gradient(180deg, #f8fbff 0%, #eef5fb 42%, #f7f9fc 100%);
+    }
+    body::before,
+    .imperial-atmosphere,
+    .imperial-frame,
+    .imperial-scanline,
+    .spotlight-cursor {
+      display: none !important;
+    }
+    nav {
+      background: rgba(255,255,255,0.78);
+      border-bottom: 1px solid rgba(148,163,184,0.22);
+      backdrop-filter: none;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.05);
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,0.94);
+      box-shadow: 0 12px 36px rgba(15,23,42,0.08);
+    }
+    nav .logo,
+    nav .nav-links a { color: #1e293b; }
+    .hero {
+      background:
+        linear-gradient(180deg, rgba(248,251,255,0.72), rgba(245,248,252,0.98)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Arial%20PANO%20of%20Southern%20University%20of%20Science%20and%20Technology.jpg?width=1800") center/cover no-repeat;
+    }
+    .hero::before { opacity: 0.2; }
+    .hero::after {
+      background:
+        radial-gradient(circle at 20% 22%, rgba(213,159,53,0.18), transparent 24rem),
+        linear-gradient(180deg, rgba(255,255,255,0.15), rgba(255,255,255,0.78));
+      mix-blend-mode: normal;
+    }
+    #hero-canvas {
+      display: none;
+    }
+    .hero-content .tagline {
+      color: var(--gold);
+      background: rgba(255,255,255,0.72);
+      border-color: rgba(185,133,34,0.36);
+      box-shadow: 0 10px 28px rgba(15,23,42,0.07);
+    }
+    .hero-content h1 .line:not(.gold),
+    .intro h2,
+    .features-vertical h2,
+    .colleges h2,
+    .gallery-section h2,
+    .schools-section h2,
+    .research-section h2,
+    .life-section h2,
+    .intel-section h2,
+    .research-matrix-section h2,
+    .shenzhen-section h2 {
+      color: var(--heading);
+      -webkit-text-fill-color: currentColor;
+      text-shadow: none;
+    }
+    .intro h2 em {
+      color: var(--gold);
+      -webkit-text-fill-color: currentColor;
+    }
+    .hero-content .subtitle,
+    .intro .lead,
+    .section-sub,
+    .colleges .section-sub,
+    .schools-section .section-sub,
+    .research-section .section-sub {
+      color: #526273;
+    }
+    .hero-btn {
+      background: rgba(255,255,255,0.72);
+      box-shadow: 0 14px 34px rgba(15,23,42,0.08);
+    }
+    .intro,
+    .stats-strip,
+    .colleges,
+    .schools-section,
+    .research-section,
+    .life-section {
+      background-attachment: scroll !important;
+    }
+    .intro::before,
+    .stats-strip::before,
+    .colleges::before,
+    .schools-section::before,
+    .research-section::before,
+    .life-section::before {
+      background: rgba(248,251,255,0.76);
+    }
+    .stat-card,
+    .intel-card,
+    .matrix-panel,
+    .feature-block,
+    .college-card,
+    .school-card,
+    .research-card,
+    .life-card,
+    .shenzhen-card {
+      background: rgba(255,255,255,0.86);
+      border-color: rgba(148,163,184,0.28);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      backdrop-filter: none;
+    }
+    .feature-block h3,
+    .college-card h4,
+    .school-card h4,
+    .research-card h3,
+    .life-card h4,
+    .matrix-panel h3,
+    .shenzhen-card h3 {
+      color: var(--heading);
+    }
+    .feature-block p,
+    .college-card p,
+    .school-card p,
+    .research-card p,
+    .life-card p,
+    .matrix-panel p,
+    .shenzhen-card p,
+    .matrix-list li,
+    .intel-card p {
+      color: #526273;
+    }
+    .intel-card .intel-label,
+    .matrix-stat span {
+      color: #718096;
+    }
+    .intel-card .intel-value,
+    .matrix-stat strong {
+      color: var(--gold);
+      text-shadow: none;
+    }
+    .matrix-panel,
+    .matrix-stat,
+    .matrix-list li {
+      background: rgba(255,255,255,0.72);
+      border-color: rgba(148,163,184,0.22);
+    }
+    .gallery-section {
+      padding-top: 8rem;
+      padding-bottom: 8rem;
+    }
+    .gallery-section::before {
+      opacity: 0.45;
+      background:
+        linear-gradient(135deg, rgba(213,159,53,0.12), transparent 38%, rgba(8,145,178,0.1));
+    }
+    .gallery-section h2 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      letter-spacing: 0.06em;
+    }
+    .gallery-grid {
+      grid-template-rows: 300px 300px;
+      gap: 1.15rem;
+    }
+    .gallery-item {
+      border-radius: 14px;
+      box-shadow: 0 18px 48px rgba(15,23,42,0.16);
+    }
+    .gallery-item .g-caption {
+      transform: none !important;
+      opacity: 1 !important;
+      background: linear-gradient(to top, rgba(15,23,42,0.8), rgba(15,23,42,0.28), transparent);
+    }
+    .gallery-item .g-caption > * {
+      transform: none !important;
+      opacity: 1 !important;
+    }
+    .lightbox {
+      backdrop-filter: none;
+    }
+
+    .intro h2 {
+      max-width: 880px;
+      margin-left: auto;
+      margin-right: auto;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      opacity: 1;
+      visibility: visible;
+      filter: none !important;
+    }
+    .intro h2 em {
+      position: relative;
+      display: inline-block;
+    }
+    .intro h2 em::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0.06em;
+      height: 0.18em;
+      background: linear-gradient(90deg, rgba(213,159,53,0.12), rgba(213,159,53,0.34), rgba(8,145,178,0.12));
+      border-radius: 999px;
+      z-index: -1;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.9s cubic-bezier(.22,1,.36,1);
+      transition-delay: 0.62s;
+    }
+    .intro.is-revealed h2 em::after { transform: scaleX(1); }
+    .intro .lead {
+      opacity: 1;
+      visibility: visible;
+      filter: none !important;
+    }
+
+    .timeline-strip {
+      min-height: auto;
+      padding: 7rem 2rem 6rem;
+      align-items: stretch;
+      gap: clamp(1.2rem, 5vw, 5rem);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(213,159,53,0.16), transparent 30rem),
+        linear-gradient(180deg, #f8fbff 0%, #edf4fb 100%);
+      overflow: hidden;
+    }
+    .timeline-strip::before,
+    .timeline-strip .gold-line {
+      top: 6.6rem;
+      left: 14%;
+      right: 14%;
+      z-index: 0;
+      opacity: 0.45;
+    }
+    .timeline-strip .gold-line {
+      height: 2px;
+      background: linear-gradient(to right, transparent, rgba(185,133,34,0.8), transparent);
+    }
+    .timeline-item {
+      width: min(280px, 30vw);
+      min-width: 220px;
+      padding: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .timeline-item::before {
+      content: '';
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 0 8px rgba(185,133,34,0.12), 0 10px 22px rgba(15,23,42,0.12);
+      margin-bottom: 1.8rem;
+    }
+    .timeline-item .year {
+      font-size: 2.4rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      line-height: 1;
+    }
+    .timeline-item .event {
+      width: 100%;
+      color: #526273;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(148,163,184,0.26);
+      border-radius: 14px;
+      padding: 1.25rem 1.3rem;
+      box-shadow: 0 16px 40px rgba(15,23,42,0.08);
+    }
+    .timeline-item .event strong {
+      color: var(--heading);
+      font-size: 1.08rem;
+    }
+    .timeline-item .event small {
+      color: #718096;
+    }
+
+    /* ========== CYAN/ORANGE LOGO + DARK TIMELINE ========== */
+    :root {
+      --bg: #f5f8fc;
+      --surface: rgba(255,255,255,0.88);
+      --text: #263447;
+      --heading: #0f172a;
+      --muted: #64748b;
+      --gold: #b98522;
+      --gold-bright: #d59f35;
+      --cyan: #18c7d2;
+      --border: rgba(148,163,184,0.26);
+      --shadow: 0 14px 40px rgba(15,23,42,0.08);
+      --shadow-lg: 0 22px 60px rgba(15,23,42,0.12);
+    }
+    body {
+      background:
+        radial-gradient(circle at 18% 8%, rgba(213,159,53,0.14), transparent 28rem),
+        radial-gradient(circle at 86% 24%, rgba(8,145,178,0.12), transparent 30rem),
+        linear-gradient(180deg, #f8fbff 0%, #eef5fb 42%, #f7f9fc 100%);
+      color: var(--text);
+    }
+    nav {
+      background: rgba(255,255,255,0.78);
+      border-bottom: 1px solid rgba(148,163,184,0.22);
+      box-shadow: 0 10px 30px rgba(15,23,42,0.05);
+    }
+    nav.scrolled {
+      background: rgba(255,255,255,0.94);
+      box-shadow: 0 12px 36px rgba(15,23,42,0.08);
+    }
+    nav .logo {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.5rem 0.72rem;
+      line-height: 1;
+      text-decoration: none;
+      border: 1px solid rgba(24,199,210,0.18);
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, rgba(24,199,210,0.08), rgba(255,154,49,0.06)),
+        rgba(255,255,255,0.48);
+      box-shadow: 0 10px 28px rgba(15,23,42,0.07), inset 0 1px 0 rgba(255,255,255,0.62);
+      overflow: hidden;
+    }
+    nav .logo::before {
+      content: '';
+      position: absolute;
+      left: 0.55rem;
+      right: 0.55rem;
+      bottom: 0.33rem;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #18c7d2 0%, #18c7d2 42%, #ff9a31 58%, #ff9a31 100%);
+      opacity: 0.78;
+      transform: scaleX(0.42);
+      transform-origin: left center;
+      transition: transform 0.38s ease;
+    }
+    nav .logo-cn {
+      position: relative;
+      z-index: 1;
+      color: #15bdca;
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 16px rgba(24,199,210,0.18);
+      white-space: nowrap;
+    }
+    nav .logo-cn::first-letter {
+      color: #ff9a31;
+    }
+    nav .logo-divider {
+      position: relative;
+      z-index: 1;
+      width: 1px;
+      height: 1.2rem;
+      background: linear-gradient(to bottom, transparent, rgba(24,199,210,0.5), rgba(255,154,49,0.55), transparent);
+    }
+    nav .logo-en {
+      position: relative;
+      z-index: 1;
+      color: #ff9a31;
+      font-size: 0.73rem;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transform: translateY(0.02rem);
+      white-space: nowrap;
+    }
+    nav .logo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 0 28%, rgba(255,255,255,0.62) 38%, transparent 48%);
+      transform: translateX(-120%);
+      transition: transform 0.55s ease;
+      pointer-events: none;
+    }
+    nav .logo:hover {
+      border-color: rgba(255,154,49,0.34);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(15,23,42,0.11), inset 0 1px 0 rgba(255,255,255,0.7);
+    }
+    nav .logo:hover::before { transform: scaleX(1); }
+    nav .logo:hover::after { transform: translateX(120%); }
+    nav .nav-links a { color: #1e293b; }
+    nav .nav-links a:hover { color: #18c7d2; }
+    nav .nav-ext { color: #ff9a31 !important; }
+
+    .hero {
+      background:
+        linear-gradient(180deg, rgba(248,251,255,0.72), rgba(245,248,252,0.98)),
+        url("https://commons.wikimedia.org/wiki/Special:FilePath/Arial%20PANO%20of%20Southern%20University%20of%20Science%20and%20Technology.jpg?width=1800") center/cover no-repeat;
+    }
+    .hero::after {
+      background:
+        radial-gradient(circle at 20% 22%, rgba(213,159,53,0.18), transparent 24rem),
+        linear-gradient(180deg, rgba(255,255,255,0.15), rgba(255,255,255,0.78));
+    }
+    .hero-content h1 .line:not(.gold),
+    .intro h2,
+    .features-vertical h2,
+    .colleges h2,
+    .gallery-section h2,
+    .schools-section h2,
+    .research-section h2,
+    .life-section h2,
+    .intel-section h2,
+    .research-matrix-section h2,
+    .shenzhen-section h2 {
+      color: var(--heading);
+    }
+    .hero-content .subtitle,
+    .intro .lead,
+    .section-sub,
+    .colleges .section-sub,
+    .schools-section .section-sub,
+    .research-section .section-sub {
+      color: #526273;
+    }
+    .hero-content .tagline,
+    .hero-btn {
+      background: rgba(255,255,255,0.72);
+      border-color: rgba(185,133,34,0.36);
+      color: #18c7d2;
+      box-shadow: 0 14px 34px rgba(15,23,42,0.08);
+    }
+    .hero-btn:hover {
+      background: linear-gradient(90deg, #18c7d2, #ff9a31);
+      border-color: transparent;
+      color: #06101d;
+    }
+    .intro::before,
+    .stats-strip::before,
+    .colleges::before,
+    .schools-section::before,
+    .research-section::before,
+    .life-section::before {
+      background:
+        rgba(248,251,255,0.76);
+    }
+    .stat-card,
+    .intel-card,
+    .matrix-panel,
+    .feature-block,
+    .college-card,
+    .school-card,
+    .research-card,
+    .life-card,
+    .shenzhen-card {
+      background: rgba(255,255,255,0.86);
+      border-color: rgba(148,163,184,0.28);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .feature-block h3,
+    .college-card h4,
+    .school-card h4,
+    .research-card h3,
+    .life-card h4,
+    .matrix-panel h3,
+    .shenzhen-card h3,
+    .timeline-item .event strong {
+      color: var(--heading);
+    }
+    .feature-block p,
+    .college-card p,
+    .school-card p,
+    .research-card p,
+    .life-card p,
+    .matrix-panel p,
+    .shenzhen-card p,
+    .matrix-list li,
+    .intel-card p,
+    .timeline-item .event,
+    .timeline-item .event small {
+      color: #526273;
+    }
+    .intel-card .intel-value,
+    .matrix-stat strong,
+    .timeline-item .year {
+      color: #ff9a31;
+    }
+    .section-kicker,
+    .intel-card .intel-label,
+    .matrix-stat span {
+      color: #18c7d2;
+    }
+    .matrix-stat,
+    .matrix-list li {
+      background: rgba(255,255,255,0.72);
+      border-color: rgba(148,163,184,0.22);
+    }
+    .gallery-section::before {
+      background: linear-gradient(135deg, rgba(24,199,210,0.13), transparent 40%, rgba(255,154,49,0.12));
+    }
+    .gallery-item {
+      box-shadow: 0 22px 60px rgba(0,0,0,0.34);
+    }
+    .timeline-strip {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(24,199,210,0.12), transparent 30rem),
+        linear-gradient(180deg, #08111f 0%, #0d1728 100%);
+    }
+    .timeline-item .event {
+      background: linear-gradient(145deg, rgba(17,29,47,0.9), rgba(9,18,32,0.78));
+      border-color: rgba(120,169,188,0.2);
+      color: rgba(216,226,238,0.72);
+      box-shadow: 0 18px 56px rgba(0,0,0,0.28);
+    }
+    .timeline-item .event strong { color: #f8fbff; }
+    .timeline-item .event small { color: rgba(216,226,238,0.62); }
+
+    /* ========== SUSTECH BRAND SYSTEM REFINEMENT ========== */
+    :root {
+      --brand-cyan: #12bfc8;
+      --brand-cyan-deep: #078d98;
+      --brand-orange: #f28a2e;
+      --brand-ink: #0f172a;
+      --brand-line: rgba(18,191,200,0.24);
+    }
+    nav .logo {
+      display: grid;
+      grid-template-columns: auto;
+      gap: 0.16rem;
+      min-width: 11.4rem;
+      padding: 0.56rem 0.82rem 0.62rem 0.92rem;
+      border: 0;
+      border-left: 4px solid var(--brand-cyan);
+      border-radius: 0;
+      background:
+        linear-gradient(90deg, rgba(18,191,200,0.12), rgba(242,138,46,0.08) 58%, transparent),
+        rgba(255,255,255,0.7);
+      box-shadow: 0 10px 28px rgba(15,23,42,0.07);
+    }
+    nav .logo::before {
+      left: 0.92rem;
+      right: 0.82rem;
+      bottom: 0.36rem;
+      height: 1px;
+      background: linear-gradient(90deg, var(--brand-cyan), var(--brand-orange));
+      opacity: 0.9;
+      transform: scaleX(0.62);
+    }
+    nav .logo::after {
+      display: none;
+    }
+    nav .logo-en {
+      order: 1;
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: 0.075em;
+      line-height: 1;
+      background: linear-gradient(90deg, var(--brand-cyan) 0 56%, var(--brand-orange) 56% 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: none;
+      transform: none;
+    }
+    nav .logo-cn {
+      order: 2;
+      color: #0e7f8b;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      line-height: 1;
+      text-shadow: none;
+      opacity: 0.92;
+    }
+    nav .logo-cn::first-letter {
+      color: inherit;
+    }
+    nav .logo-divider {
+      display: none;
+    }
+    nav .logo:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(15,23,42,0.1);
+      border-left-color: var(--brand-orange);
+    }
+    nav .nav-links a:hover {
+      color: var(--brand-cyan-deep);
+    }
+    nav .nav-ext {
+      color: var(--brand-orange) !important;
+    }
+
+    section h2,
+    .intro h2,
+    .gallery-section h2,
+    .intel-section h2,
+    .research-matrix-section h2,
+    .shenzhen-section h2 {
+      letter-spacing: 0.01em;
+    }
+    .section-kicker {
+      color: var(--brand-cyan-deep);
+      letter-spacing: 0.2em;
+    }
+    .section-sub {
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .stat-card,
+    .intel-card,
+    .matrix-panel,
+    .feature-block,
+    .college-card,
+    .school-card,
+    .research-card,
+    .life-card,
+    .shenzhen-card {
+      border-color: var(--brand-line);
+      box-shadow: 0 14px 38px rgba(15,23,42,0.07);
+    }
+    .stat-card:hover,
+    .intel-card:hover,
+    .matrix-panel:hover,
+    .feature-block:hover,
+    .college-card:hover,
+    .school-card:hover,
+    .research-card:hover,
+    .life-card:hover,
+    .shenzhen-card:hover {
+      border-color: rgba(18,191,200,0.38);
+      box-shadow: 0 18px 52px rgba(15,23,42,0.11);
+    }
+    .intel-card .intel-value,
+    .matrix-stat strong {
+      color: var(--brand-cyan-deep);
+    }
+    .feature-block .f-tag,
+    .matrix-list li {
+      border-color: rgba(18,191,200,0.28);
+    }
+    .hero-content h1 .line.gold {
+      background: linear-gradient(105deg, var(--brand-cyan), #28d2d9, var(--brand-orange), #f5b45f);
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-content .tagline {
+      color: var(--brand-cyan-deep);
+      border-color: rgba(18,191,200,0.32);
+    }
+    .hero-btn {
+      color: var(--brand-cyan-deep);
+      border-color: rgba(18,191,200,0.4);
+    }
+    .hero-btn:hover {
+      background: linear-gradient(90deg, var(--brand-cyan), var(--brand-orange));
+    }
+    .timeline-strip .gold-line {
+      background: linear-gradient(to right, transparent, rgba(18,191,200,0.7), rgba(242,138,46,0.64), transparent);
+    }
+    .timeline-item::before {
+      border-color: var(--brand-cyan);
+      box-shadow: 0 0 0 8px rgba(18,191,200,0.12), 0 0 22px rgba(18,191,200,0.24);
+    }
+
+    /* ========== TASTE PASS: REFINED INSTITUTIONAL TECH ========== */
+    :root {
+      --taste-cyan: #0aaeb8;
+      --taste-cyan-soft: rgba(10,174,184,0.12);
+      --taste-orange: #ef8a2f;
+      --taste-ink: #172033;
+      --taste-line: rgba(10,174,184,0.22);
+      --taste-radius: 10px;
+    }
+    body {
+      background:
+        radial-gradient(circle at 10% 0%, rgba(10,174,184,0.11), transparent 30rem),
+        radial-gradient(circle at 88% 12%, rgba(239,138,47,0.08), transparent 28rem),
+        linear-gradient(180deg, #f7fbfd 0%, #eef5f7 46%, #f8fafc 100%);
+    }
+    nav {
+      padding-top: 1.15rem;
+      padding-bottom: 1.15rem;
+    }
+    nav .logo {
+      min-width: 12.2rem;
+      padding: 0.62rem 0.88rem 0.66rem 0.9rem;
+      border-left: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      gap: 0.22rem;
+    }
+    nav .logo::before {
+      left: 0.9rem;
+      right: 0.9rem;
+      bottom: 0.18rem;
+      background: linear-gradient(90deg, var(--taste-cyan) 0 78%, var(--taste-orange) 78% 100%);
+      transform: scaleX(0.72);
+    }
+    nav .logo:hover {
+      border-left-color: transparent;
+      box-shadow: none;
+    }
+    nav .logo-en {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.05em;
+      font-size: 1.28rem;
+      letter-spacing: 0.02em;
+      -webkit-text-fill-color: initial;
+      background: none;
+    }
+    nav .logo-en-main {
+      color: var(--taste-cyan);
+      font-weight: 950;
+      letter-spacing: 0.02em;
+    }
+    nav .logo-en-tech {
+      color: var(--taste-orange);
+      font-weight: 860;
+      letter-spacing: 0;
+    }
+    nav .logo-cn {
+      color: #55707a;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      font-weight: 700;
+    }
+
+    .hero-content h1 {
+      letter-spacing: -0.015em;
+    }
+    .hero-content h1 .line.gold {
+      background: linear-gradient(100deg, var(--taste-cyan) 0%, #2fc7cf 44%, var(--taste-orange) 86%);
+      background-size: 180% 180%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-content .tagline,
+    .hero-btn {
+      border-radius: 8px;
+      border-color: var(--taste-line);
+      color: #087f88;
+      background: rgba(255,255,255,0.62);
+    }
+    .hero-btn:hover {
+      background: var(--taste-cyan);
+      color: white;
+      box-shadow: 0 14px 34px rgba(10,174,184,0.2);
+    }
+
+    .section-kicker {
+      color: #087f88;
+      letter-spacing: 0.18em;
+      font-weight: 800;
+    }
+    section h2,
+    .intro h2,
+    .intel-section h2,
+    .research-matrix-section h2,
+    .gallery-section h2,
+    .shenzhen-section h2 {
+      color: var(--taste-ink);
+      letter-spacing: -0.01em;
+    }
+    .stat-card,
+    .intel-card,
+    .matrix-panel,
+    .feature-block,
+    .college-card,
+    .school-card,
+    .research-card,
+    .life-card,
+    .shenzhen-card {
+      border-radius: var(--taste-radius);
+      border-color: rgba(10,174,184,0.16);
+      background: rgba(255,255,255,0.84);
+      box-shadow: 0 10px 28px rgba(15,23,42,0.055);
+    }
+    .stat-card:hover,
+    .intel-card:hover,
+    .matrix-panel:hover,
+    .feature-block:hover,
+    .college-card:hover,
+    .school-card:hover,
+    .research-card:hover,
+    .life-card:hover,
+    .shenzhen-card:hover {
+      border-color: rgba(10,174,184,0.3);
+      box-shadow: 0 18px 42px rgba(15,23,42,0.09);
+    }
+    .intel-card .intel-value,
+    .matrix-stat strong,
+    .stat-num {
+      color: #087f88;
+    }
+    .feature-block .f-tag,
+    .research-card .r-tag {
+      background: var(--taste-cyan-soft);
+      color: #087f88;
+      border-radius: 6px;
+    }
+    .school-card .s-icon,
+    .life-card .life-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: inherit;
+      background:
+        linear-gradient(135deg, rgba(10,174,184,0.12), rgba(239,138,47,0.08)),
+        #f8fbfd !important;
+      border: 1px solid rgba(10,174,184,0.18);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .gallery-item {
+      border-radius: var(--taste-radius);
+      box-shadow: 0 14px 36px rgba(15,23,42,0.16);
+    }
+    .gallery-item .g-caption h4 {
+      letter-spacing: 0.04em;
+    }
+    .timeline-strip {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(10,174,184,0.13), transparent 30rem),
+        linear-gradient(180deg, #08111f 0%, #0b1728 100%);
+    }
+    .timeline-item .event {
+      border-radius: 10px;
+      border-color: rgba(10,174,184,0.22);
+    }
+    .timeline-item::before {
+      border-color: var(--taste-cyan);
+      box-shadow: 0 0 0 7px rgba(10,174,184,0.11), 0 0 20px rgba(10,174,184,0.22);
+    }
+    .timeline-item .year {
+      color: var(--taste-orange);
+    }
+    .timeline-strip .gold-line {
+      background: linear-gradient(to right, transparent, rgba(10,174,184,0.72), rgba(239,138,47,0.56), transparent);
+    }
+
+    /* Keep the requested cyan/orange logo palette explicit and vivid. */
+    nav .logo .logo-en,
+    nav .logo .logo-en-main,
+    nav .logo .logo-en-tech,
+    nav .logo .logo-cn {
+      -webkit-text-fill-color: initial;
+      background: none;
+    }
+    nav .logo {
+      border-left: 4px solid #18c7d2;
+      background:
+        linear-gradient(90deg, rgba(24,199,210,0.16), rgba(255,154,49,0.1) 62%, rgba(255,255,255,0.56)),
+        rgba(255,255,255,0.68);
+    }
+    nav .logo .logo-en-main {
+      color: #18c7d2 !important;
+      text-shadow: 0 0 16px rgba(24,199,210,0.22);
+    }
+    nav .logo .logo-en-tech {
+      color: #ff8f24 !important;
+      text-shadow: 0 0 16px rgba(255,143,36,0.2);
+    }
+    nav .logo .logo-cn {
+      color: #0aaeb8 !important;
+      background: linear-gradient(110deg, #18c7d2 0%, #23d8df 34%, #ff8f24 52%, #18c7d2 78%, #0aaeb8 100%);
+      background-size: 260% 260%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: logoCnFlow 8.5s ease-in-out infinite;
+    }
+    nav .logo::before {
+      background: linear-gradient(90deg, #18c7d2 0 62%, #ff8f24 62% 100%);
+      opacity: 1;
+    }
+
+    @keyframes logoCnFlow {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .timeline-item::before {
+      background: #08111f;
+      border-color: #18c7d2;
+      box-shadow: 0 0 0 8px rgba(24,199,210,0.12), 0 0 22px rgba(24,199,210,0.24);
+    }
+    .timeline-strip .gold-line {
+      background: linear-gradient(to right, transparent, rgba(24,199,210,0.6), rgba(255,154,49,0.6), transparent);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="spotlight-cursor" id="spotlight-cursor"></div>
+  <div class="imperial-atmosphere"></div>
+  <div class="imperial-frame"></div>
+  <div class="imperial-scanline"></div>
+  <div class="imperial-curtain left"></div>
+  <div class="imperial-curtain right"></div>
+
+  <!-- Floating Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- ===== LOADING ===== -->
+  <div id="loader">
+    <div class="loader-ring"></div>
+    <p>SUSTech · 探索新起点</p>
+  </div>
+
+  <!-- ===== NAV ===== -->
+  <nav id="nav">
+    <a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener" class="logo" aria-label="南方科技大学 SUSTech">
+      <span class="logo-cn">南方科技大学</span>
+      <span class="logo-divider"></span>
+      <span class="logo-en"><span class="logo-en-main">SUS</span><span class="logo-en-tech">Tech</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#intro">关于</a>
+      <a href="#intel">实力</a>
+      <a href="#features">特色</a>
+      <a href="#colleges">书院</a>
+      <a href="#gallery">校园</a>
+      <a href="#research-matrix">科研</a>
+      <a href="#schools">学科</a>
+      <a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener" class="nav-ext">官网 ↗</a>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="tagline">Shenzhen · China · Est. 2011</div>
+      <h1>
+        <a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener" class="hero-title-link"><span class="line">南方科技大学</span></a>
+        <span class="line gold">探索新起点</span>
+      </h1>
+      <p class="subtitle">
+        一所高起点、高定位的公办新型研究型大学，中国高等教育改革的试验田。
+      </p>
+      <a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener" class="hero-btn">访问官网</a>
+    </div>
+    <div class="scroll-indicator">
+      <span>向下探索</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ==================== INTRO ==================== -->
+  <section class="intro" id="intro">
+    <h2>深圳的创新引擎，<br>中国高等教育的<em>新范式</em></h2>
+    <p class="lead">
+      <a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-weight:600;">南方科技大学</a>扎根深圳，以"明德求是，日新自强"为校训，
+      首创全员书院制与导师制，汇聚全球顶尖学者，
+      在理工医商各领域快速崛起，成为最年轻的双一流高校之一。
+    </p>
+  </section>
+
+  <!-- ==================== STRATEGIC INTEL ==================== -->
+  <section class="intel-section" id="intel">
+    <div class="intel-inner">
+      <span class="section-kicker">Institutional Intelligence</span>
+      <h2>年轻，但已经进入<br>世界研究型大学的主战场</h2>
+      <p class="section-sub">从深圳的新型大学试验，到国家“双一流”建设高校，南科大用十余年完成了极快的学术跃迁。</p>
+      <div class="intel-grid">
+        <div class="intel-card">
+          <div class="intel-label">World Ranking</div>
+          <div class="intel-value">160</div>
+          <p>泰晤士高等教育 2026 世界大学排名中，南方科技大学位列全球第 160 位。</p>
+        </div>
+        <div class="intel-card">
+          <div class="intel-label">Faculty</div>
+          <div class="intel-value">1300+</div>
+          <p>官方简介显示，学校拥有超过 1300 名教师，国际化师资结构是南科大的核心底盘。</p>
+        </div>
+        <div class="intel-card">
+          <div class="intel-label">Student Scale</div>
+          <div class="intel-value">1.3万+</div>
+          <p>官方统计显示，学校学生人数 13000+，其中本科生 5600+，研究生 7600+。</p>
+        </div>
+        <div class="intel-card wide">
+          <div class="intel-label">Academic Density</div>
+          <div class="intel-value">10:1</div>
+          <p>官方 About 页披露的师生比约为 10:1，意味着学生能获得更高密度的学术接触、导师指导与研究机会。</p>
+        </div>
+        <div class="intel-card wide">
+          <div class="intel-label">Talent System</div>
+          <div class="intel-value">112</div>
+          <p>学校师资队伍包括 55 位院士、57 位国家自然科学基金杰出青年科学基金获得者，形成面向基础科学、工程技术、生命医学和交叉学科的高端人才集群。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STATS ==================== -->
+  <section class="stats-strip" id="stats">
+    <div class="stat-card">
+      <div class="stat-num" data-target="2011">0</div>
+      <div class="stat-label">正式建校</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" data-target="6">0</div>
+      <div class="stat-unit">所</div>
+      <div class="stat-label">住宿制书院</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" data-target="13000">0</div>
+      <div class="stat-unit">+</div>
+      <div class="stat-label">学生规模</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" data-target="90">0</div>
+      <div class="stat-unit">%</div>
+      <div class="stat-label">教师具海外经历</div>
+    </div>
+  </section>
+
+  <!-- ==================== BIG PIN — 双一流 ==================== -->
+  <section class="big-pin" id="big-pin">
+    <div class="big-pin-text" id="big-pin-text">
+      <span class="bp-line">国家</span>
+      <span class="bp-line bp-giant">双一流</span>
+      <span class="bp-line">建设高校</span>
+    </div>
+    <p class="bp-sub">2022年入选 · 中国最年轻的双一流大学之一</p>
+  </section>
+
+  <!-- ==================== FEATURES — VERTICAL FLOAT-UP ==================== -->
+  <section class="features-vertical" id="features">
+    <h2>办学特色</h2>
+    <p class="section-sub">滑动滚轮，逐项浮现</p>
+
+    <div class="feature-block">
+      <div class="f-left">
+        <div class="f-num">01</div>
+      </div>
+      <div class="f-right">
+        <span class="f-tag tag-academy">教育创新</span>
+        <h3><a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener">书院制教育</a></h3>
+        <p>六大住宿制书院打破专业壁垒，师生同住共学。每位学生配备专属导师，在学术指导与生活关怀中实现全人教育。这是中国传统书院精神在现代研究型大学中的创造性转化。</p>
+      </div>
+    </div>
+
+    <div class="feature-block">
+      <div class="f-left">
+        <div class="f-num">02</div>
+      </div>
+      <div class="f-right">
+        <span class="f-tag tag-research">前沿突破</span>
+        <h3><a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener">科研尖峰</a></h3>
+        <p>物理、化学、材料科学跻身 ESI 全球前 1‰。薛其坤校长领衔的量子反常霍尔效应研究，被杨振宁称为「诺贝尔奖级别的发现」，2023 年获国家最高科学技术奖。</p>
+      </div>
+    </div>
+
+    <div class="feature-block">
+      <div class="f-left">
+        <div class="f-num">03</div>
+      </div>
+      <div class="f-right">
+        <span class="f-tag tag-global">全球视野</span>
+        <h3><a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener">国际化办学</a></h3>
+        <p>90% 以上教师拥有海外名校背景，全英文授课比例居国内前列。与全球百余所顶尖高校建立合作关系，学生海外交流机会丰富。</p>
+      </div>
+    </div>
+
+    <div class="feature-block">
+      <div class="f-left">
+        <div class="f-num">04</div>
+      </div>
+      <div class="f-right">
+        <span class="f-tag tag-innovation">制度创新</span>
+        <h3><a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener">631 综合录取</a></h3>
+        <p>高考成绩 60% + 自主能力测试 30% + 高中学业水平 10%，打破一考定终身。不以分数为唯一标准，选拔真正有创新潜质的未来科学家。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COLLEGES ==================== -->
+  <section class="colleges" id="colleges">
+    <h2>六大书院</h2>
+    <p class="section-sub">打破专业界限的住宿制学术共同体</p>
+    <div class="colleges-grid">
+      <a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener" class="college-card">
+        <div class="card-num">01</div>
+        <div class="card-accent" style="background:#d49a2a;"></div>
+        <h4>致仁书院</h4>
+        <p>南科大最早成立的书院，以"仁"为核心理念，培养有温度的科学人才。</p>
+      </a>
+      <a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener" class="college-card">
+        <div class="card-num">02</div>
+        <div class="card-accent" style="background:#059669;"></div>
+        <h4>树仁书院</h4>
+        <p>传承仁爱精神，注重学生自主管理与社会担当，书院文化底蕴深厚。</p>
+      </a>
+      <a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener" class="college-card">
+        <div class="card-num">03</div>
+        <div class="card-accent" style="background:#2563eb;"></div>
+        <h4>致诚书院</h4>
+        <p>"诚信为本"，强调学术诚信与人格养成，打造严谨求实的学术社区。</p>
+      </a>
+      <a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener" class="college-card">
+        <div class="card-num">04</div>
+        <div class="card-accent" style="background:#0891b2;"></div>
+        <h4>树德书院</h4>
+        <p>以德为先，注重人文素养与科学精神的融合，培养全面发展的领袖人才。</p>
+      </a>
+      <a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener" class="college-card">
+        <div class="card-num">05</div>
+        <div class="card-accent" style="background:#dc2626;"></div>
+        <h4>致新书院</h4>
+        <p>面向未来，鼓励跨界创新。新兴交叉学科学生的聚集地，充满创业活力。</p>
+      </a>
+      <a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener" class="college-card">
+        <div class="card-num">06</div>
+        <div class="card-accent" style="background:#7c3aed;"></div>
+        <h4>树礼书院</h4>
+        <p>"不学礼，无以立"。在科技教育中注入礼仪与人文精神，涵养君子之风。</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== CAMPUS GALLERY ==================== -->
+  <section class="gallery-section" id="gallery">
+    <h2>校园掠影</h2>
+    <p class="section-sub">坐落于深圳南山，一座融于山水之间的现代化智慧校园</p>
+    <div class="gallery-grid">
+      <div class="gallery-item wide">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Arial%20PANO%20of%20Southern%20University%20of%20Science%20and%20Technology.jpg?width=800" alt="南科大校园全景航拍" loading="lazy">
+        <div class="g-caption"><h4>校园全景</h4><p>大沙河畔的学术绿洲</p></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/College%20of%20Science%20Building%20of%20Southern%20University%20of%20Science%20and%20Technology%20202205.jpg?width=400" alt="南科大正门与理学院" loading="lazy">
+        <div class="g-caption"><h4>理学院 &amp; 正门</h4><p>现代化建筑地标</p></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Name%20Stone%20of%20SUSTech.jpg?width=400" alt="南科大校名石" loading="lazy">
+        <div class="g-caption"><h4>校名石</h4><p>南方科技大学</p></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shenzhen%20Southern%20University%20of%20Science%20and%20Technology%20Campus%20(1).jpg?width=400" alt="南科大校园建筑" loading="lazy">
+        <div class="g-caption"><h4>校园建筑</h4><p>现代与自然交融</p></div>
+      </div>
+      <div class="gallery-item wide">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sunset%20of%20Shenzhen%20Southern%20University%20of%20Science%20and%20Technology%20Campus.jpg?width=800" alt="南科大校园日落" loading="lazy">
+        <div class="g-caption"><h4>校园日落</h4><p>暮色中的知识殿堂</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== QUOTE ==================== -->
+  <section class="quote-section" id="quote">
+    <div class="quote-bg">SUSTech</div>
+    <div class="quote-content">
+      <div class="quote-mark">"</div>
+      <blockquote>
+        南科大的使命，是回答<br>
+        <span style="color:var(--gold);">"钱学森之问"</span>
+      </blockquote>
+      <p class="attribution">—— 培养杰出创新人才的大学之道</p>
+    </div>
+  </section>
+
+  <!-- ==================== SCHOOLS ==================== -->
+  <section class="schools-section" id="schools">
+    <div class="schools-inner">
+      <h2>学科布局</h2>
+      <p class="section-sub">理工医商交叉融合，面向未来前沿</p>
+      <div class="schools-grid">
+        <div class="school-card">
+          <div class="s-icon">🔬</div>
+          <h4><a href="https://science.sustech.edu.cn/" target="_blank" rel="noopener">理学院</a></h4>
+          <p>数学、物理、化学、地球与空间科学，基础研究的前沿阵地。</p>
+        </div>
+        <div class="school-card">
+          <div class="s-icon">⚙️</div>
+          <h4><a href="https://coe.sustech.edu.cn/" target="_blank" rel="noopener">工学院</a></h4>
+          <p>电子、材料、计算机、机械、环境，工程创新的核心力量。</p>
+        </div>
+        <div class="school-card">
+          <div class="s-icon">🧬</div>
+          <h4><a href="https://bio.sustech.edu.cn/" target="_blank" rel="noopener">生命科学学院</a></h4>
+          <p>生物、神经科学、系统生物学，探索生命奥秘。</p>
+        </div>
+        <div class="school-card">
+          <div class="s-icon">🩺</div>
+          <h4><a href="https://med.sustech.edu.cn/" target="_blank" rel="noopener">医学院</a></h4>
+          <p>临床医学、基础医学、公共卫生，培养卓越医学人才。</p>
+        </div>
+        <div class="school-card">
+          <div class="s-icon">💼</div>
+          <h4><a href="https://business.sustech.edu.cn/" target="_blank" rel="noopener">商学院</a></h4>
+          <p>金融、管理、创新创业，科技与商业的交叉融合。</p>
+        </div>
+        <div class="school-card">
+          <div class="s-icon">🎨</div>
+          <h4><a href="https://design.sustech.edu.cn/" target="_blank" rel="noopener">创新创意设计学院</a></h4>
+          <p>工业设计、交互设计，让科技与美学相遇。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESEARCH MATRIX ==================== -->
+  <section class="research-matrix-section" id="research-matrix">
+    <div class="research-matrix-inner">
+      <span class="section-kicker">Research Command Matrix</span>
+      <h2>科研平台不是装饰，<br>而是城市级创新基础设施</h2>
+      <p class="section-sub">南科大把基础研究、工程转化和深圳产业场景连接起来，形成从实验室到湾区产业的快速通道。</p>
+      <div class="matrix-grid">
+        <div class="matrix-panel">
+          <h3>平台密度</h3>
+          <p>学校自然科学科研平台体系覆盖国家级、省部级、市级多个层级，服务物理、材料、生命医学、人工智能、海洋、能源、环境等方向。</p>
+          <div class="matrix-stats">
+            <div class="matrix-stat"><strong>5</strong><span>国家级科研平台</span></div>
+            <div class="matrix-stat"><strong>58</strong><span>省部级科研平台</span></div>
+            <div class="matrix-stat"><strong>80</strong><span>市级科研平台</span></div>
+          </div>
+        </div>
+        <div class="matrix-panel">
+          <h3>前沿方向</h3>
+          <ul class="matrix-list">
+            <li>量子、凝聚态物理与基础科学研究，支撑学校在国际排名中的科研声誉。</li>
+            <li>材料、能源、环境与海洋科学，服务深圳及粤港澳大湾区战略产业。</li>
+            <li>生命科学、医学、公共卫生与生物技术，连接科研医院和临床转化。</li>
+            <li>计算机、人工智能、电子信息与机器人，面向新一代工程技术体系。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESEARCH ==================== -->
+  <section class="research-section" id="research">
+    <h2>科研突破</h2>
+    <p class="section-sub">从量子物理到生命科学，攀登世界学术高峰</p>
+    <div class="research-grid">
+      <div class="research-card">
+        <div class="r-glow r-g1"></div>
+        <span class="r-tag">物理学</span>
+        <h3>量子反常霍尔效应</h3>
+        <p>薛其坤院士领衔的实验发现被杨振宁称为"诺贝尔奖级别的成果"，2023年获国家最高科学技术奖，奠定中国在凝聚态物理领域的国际领先地位。</p>
+      </div>
+      <div class="research-card">
+        <div class="r-glow r-g2"></div>
+        <span class="r-tag">材料科学</span>
+        <h3>ESI 全球前 1‰</h3>
+        <p>材料科学、化学、物理学相继进入 ESI 全球排名前 1‰，在新型半导体、新能源材料等方向取得系列突破性进展。</p>
+      </div>
+      <div class="research-card">
+        <div class="r-glow r-g3"></div>
+        <span class="r-tag">生命科学</span>
+        <h3>基因编辑与精准医疗</h3>
+        <p>在 CRISPR 基因编辑、肿瘤免疫治疗、脑科学等前沿领域建立多个国家级研究平台，多篇论文登上 Nature、Science、Cell 封面。</p>
+      </div>
+      <div class="research-card">
+        <div class="r-glow r-g4"></div>
+        <span class="r-tag">人工智能</span>
+        <h3>AI 与机器人</h3>
+        <p>深圳格拉布斯研究院、机器人研究院等平台推动 AI 基础理论与工业应用融合，在自动驾驶、智慧医疗领域孵化多家独角兽企业。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CAMPUS LIFE ==================== -->
+  <section class="life-section" id="life">
+    <h2>校园生活</h2>
+    <p class="section-sub">在学术之外，发现属于你的大学时光</p>
+    <div class="life-grid">
+      <div class="life-card">
+        <div class="life-img" style="background: linear-gradient(135deg, #e0fbff, #b8f3f6);">🎭</div>
+        <h4>百大社团</h4>
+        <p>从机器人战队到阿卡贝拉，从登山协会到辩论队——100+ 学生社团等你加入。</p>
+      </div>
+      <div class="life-card">
+        <div class="life-img" style="background: linear-gradient(135deg, #dbeafe, #93c5fd);">🏀</div>
+        <h4>一流体育设施</h4>
+        <p>室内恒温泳池、攀岩墙、标准田径场、多个室内体育馆——运动达人的天堂。</p>
+      </div>
+      <div class="life-card">
+        <div class="life-img" style="background: linear-gradient(135deg, #d1fae5, #6ee7b7);">🍜</div>
+        <h4>荔枝山食堂</h4>
+        <p>八大食堂覆盖全国菜系，从川湘到粤港，从清真到西餐，舌尖上的南科大。</p>
+      </div>
+      <div class="life-card">
+        <div class="life-img" style="background: linear-gradient(135deg, #fce7f3, #f9a8d4);">🎪</div>
+        <h4>年度盛会</h4>
+        <p>迎新晚会、荔枝文化节、科技马拉松——每个学期都有属于你的闪光时刻。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SHENZHEN POSITION ==================== -->
+  <section class="shenzhen-section" id="shenzhen">
+    <div class="shenzhen-inner">
+      <span class="section-kicker">Shenzhen Advantage</span>
+      <h2>为什么是深圳，<br>为什么是南科大</h2>
+      <p class="section-sub">这所大学的速度，来自一座城市的速度；它的使命，也来自中国高等教育改革的长期命题。</p>
+      <div class="shenzhen-grid">
+        <div class="shenzhen-card">
+          <span>01 / Reform</span>
+          <h3>高等教育改革试验田</h3>
+          <p>南科大从创校之初就被赋予探索现代大学制度、创新人才培养与科研组织方式的任务。</p>
+        </div>
+        <div class="shenzhen-card">
+          <span>02 / City</span>
+          <h3>大湾区创新腹地</h3>
+          <p>深圳的科技企业、资本、产业链和国际化城市环境，为学生与科研成果提供高密度真实场景。</p>
+        </div>
+        <div class="shenzhen-card">
+          <span>03 / Education</span>
+          <h3>书院制 + 导师制</h3>
+          <p>通识教育、住宿制书院和导师制共同构成南科大的人才培养底座，让专业训练与人格成长并行。</p>
+        </div>
+        <div class="shenzhen-card">
+          <span>04 / Future</span>
+          <h3>年轻大学的上升曲线</h3>
+          <p>建校时间短、学科扩张快、国际排名跃升明显，使南科大成为观察中国新型研究型大学的重要样本。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MOTTO REVEAL ==================== -->
+  <section class="motto-section" id="motto">
+    <p class="motto-label" style="margin-bottom:2rem;">—— 校训 ——</p>
+    <div id="motto-text"></div>
+  </section>
+
+  <!-- ==================== TIMELINE ==================== -->
+  <section class="timeline-strip">
+    <div class="gold-line"></div>
+    <div class="timeline-item">
+      <div class="year">2011</div>
+      <div class="event">
+        <strong>正式建校</strong><br>
+        <span>朱清时 院士</span><br>
+        <small>创校校长（2009–2014）</small>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">2015</div>
+      <div class="event">
+        <strong>继往开来</strong><br>
+        <span>陈十一 院士</span><br>
+        <small>第二任校长（2015–2020）</small>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">2020</div>
+      <div class="event">
+        <strong>再攀高峰</strong><br>
+        <span>薛其坤 院士</span><br>
+        <small>第三任校长（2020–至今）</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LIGHTBOX ==================== -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lb-close">&times;</button>
+    <button class="lb-nav lb-prev" id="lb-prev">‹</button>
+    <button class="lb-nav lb-next" id="lb-next">›</button>
+    <img src="" alt="" id="lb-img">
+    <div class="lb-caption" id="lb-caption"></div>
+    <div class="lb-counter" id="lb-counter"></div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="sustech"><a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">南方科技大学</a></div>
+    <p>Southern University of Science and Technology · <a href="https://www.sustech.edu.cn/" target="_blank" rel="noopener" style="color:var(--muted);">sustech.edu.cn</a></p>
+    <p style="margin-top:0.5rem;">由 <span class="heart">♥</span> GSAP + Reasonix 呈现</p>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ========== CINEMATIC POINTER LIGHT ==========
+    const cursorGlow = document.getElementById('spotlight-cursor');
+    const quickCursorX = gsap.quickTo(cursorGlow, 'x', { duration: 0.45, ease: 'power3.out' });
+    const quickCursorY = gsap.quickTo(cursorGlow, 'y', { duration: 0.45, ease: 'power3.out' });
+    const quickHeroTiltX = gsap.quickTo('.hero-content', 'rotateX', { duration: 0.8, ease: 'power3.out' });
+    const quickHeroTiltY = gsap.quickTo('.hero-content', 'rotateY', { duration: 0.8, ease: 'power3.out' });
+
+    document.addEventListener('pointermove', (e) => {
+      const mx = (e.clientX / window.innerWidth) * 100;
+      const my = (e.clientY / window.innerHeight) * 100;
+      document.documentElement.style.setProperty('--mx', `${mx}%`);
+      document.documentElement.style.setProperty('--my', `${my}%`);
+
+      if (!prefersReducedMotion) {
+        quickCursorX(e.clientX);
+        quickCursorY(e.clientY);
+        quickHeroTiltX((e.clientY / window.innerHeight - 0.5) * -5);
+        quickHeroTiltY((e.clientX / window.innerWidth - 0.5) * 7);
+      }
+    });
+
+    if (!prefersReducedMotion) {
+      gsap.to(cursorGlow, { opacity: 1, duration: 0.8, delay: 0.9, ease: 'power2.out' });
+    }
+
+    // ========== LOADER ==========
+    window.addEventListener('load', () => {
+      gsap.to('#loader', { opacity:0, duration:0.5, delay:0.3,
+        onComplete: () => document.getElementById('loader').classList.add('hidden') });
+      ScrollTrigger.refresh();
+    });
+
+    // ========== IMPERIAL OPENING SEQUENCE ==========
+    if (!prefersReducedMotion) {
+      const imperialOpen = gsap.timeline({ delay: 0.18, defaults: { ease: 'power4.inOut' } });
+      imperialOpen
+        .to('.imperial-curtain.left', { scaleX: 0, duration: 1.15 })
+        .to('.imperial-curtain.right', { scaleX: 0, duration: 1.15 }, '<')
+        .fromTo('.imperial-frame', { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }, '-=0.3')
+        .fromTo('.imperial-atmosphere', { opacity: 0 }, { opacity: 0.9, duration: 1.2, ease: 'power2.out' }, '-=0.8');
+
+      gsap.to('.imperial-atmosphere', {
+        xPercent: -4,
+        duration: 16,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+
+      gsap.to('.orb', {
+        scale: 1.18,
+        opacity: 0.22,
+        duration: 5,
+        stagger: 0.6,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+    }
+
+    // ========== SCROLL PROGRESS ==========
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (scrollTop / scrollHeight) * 100;
+      progressBar.style.width = progress + '%';
+    });
+
+    // ========== 3D TILT ON CARDS ==========
+    document.querySelectorAll('.feature-block, .college-card, .school-card, .intel-card, .matrix-panel, .shenzhen-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -8;
+        const rotateY = ((x - centerX) / centerX) * 8;
+        gsap.to(card, {
+          rotateX, rotateY,
+          duration: 0.5, ease: 'power2.out',
+          overwrite: 'auto',
+        });
+      });
+      card.addEventListener('mouseleave', () => {
+        gsap.to(card, {
+          rotateX: 0, rotateY: 0,
+          duration: 0.6, ease: 'power2.out',
+          overwrite: 'auto',
+        });
+      });
+    });
+
+    // ========== NAV ==========
+    gsap.from('nav', { y:-60, opacity:0, duration:1, delay:0.8, ease:'power3.out' });
+    gsap.from('nav .nav-links a', {
+      y: -10,
+      opacity: 0,
+      duration: 0.55,
+      delay: 1.1,
+      stagger: 0.06,
+      ease: 'power2.out',
+    });
+
+    // Nav background on scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 100);
+    });
+
+    // ========== HERO CANVAS ==========
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const particles = [];
+    for (let i = 0; i < 90; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.5 + 0.3,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.25 + 0.08,
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < -20) p.x = W + 20;
+        if (p.x > W + 20) p.x = -20;
+        if (p.y < -20) p.y = H + 20;
+        if (p.y > H + 20) p.y = -20;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(180,130,10,${p.alpha})`;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x, dy = p.y - q.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(180,130,10,${0.04 * (1 - dist / 130)})`;
+            ctx.lineWidth = 0.3;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    document.addEventListener('mousemove', (e) => {
+      const mx = e.clientX, my = e.clientY;
+      particles.forEach(p => {
+        const dx = p.x - mx, dy = p.y - my;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 180) {
+          const force = (1 - dist / 180) * 0.4;
+          p.vx += (dx / dist) * force;
+          p.vy += (dy / dist) * force;
+          const spd = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+          if (spd > 1.5) { p.vx = (p.vx / spd) * 1.5; p.vy = (p.vy / spd) * 1.5; }
+        }
+      });
+    });
+
+    // ========== HERO TEXT ==========
+    const heroTl = gsap.timeline({ defaults:{ ease:'power4.out' }, delay:0.4 });
+    heroTl
+      .from('.hero .tagline', { opacity:0, y:20, duration:0.7 })
+      .from('.hero h1 .line:first-child', { y:100, opacity:0, duration:1.1 }, '-=0.3')
+      .from('.hero h1 .line.gold', { y:80, opacity:0, duration:1 }, '-=0.8')
+      .from('.hero .subtitle', { opacity:0, y:30, duration:0.8 }, '-=0.4')
+      .from('.hero-btn', { opacity:0, y:20, duration:0.6 }, '-=0.2')
+      .from('.scroll-indicator', { opacity:0, y:10, duration:0.6 }, '-=0.2');
+
+    // Hero parallax — text scales UP on scroll (Apple-style)
+    gsap.to('.hero-content', {
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 },
+      scale: 1.5, opacity: 0, ease: 'none',
+    });
+
+    // Scroll line pulse
+    gsap.to('.scroll-line', { scaleY:0.3, duration:1.2, repeat:-1, yoyo:true, ease:'power1.inOut' });
+
+    // ========== INTRO — CALM PREMIUM REVEAL ==========
+    const introTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.intro',
+        start: 'top 76%',
+        toggleActions: 'play none none none',
+        onEnter: () => document.querySelector('.intro')?.classList.add('is-revealed'),
+      },
+      defaults: { ease: 'power3.out' },
+    });
+    introTl
+      .fromTo('.intro h2',
+        { y: 18, opacity: 0.001 },
+        { y: 0, opacity: 1, duration: 0.85, clearProps: 'transform,opacity' }
+      )
+      .fromTo('.intro .lead',
+        { y: 14, opacity: 0.001 },
+        { y: 0, opacity: 1, duration: 0.75, clearProps: 'transform,opacity' },
+        '-=0.45'
+      );
+
+    // ========== SECTION HEADINGS ==========
+    // Each section now has its own unique entrance — no more uniform float-up!
+    // Headings get a subtle scale + fade
+    document.querySelectorAll('section:not(.intro) h2').forEach(h2 => {
+      gsap.from(h2, {
+        scrollTrigger: { trigger: h2, start: 'top 85%' },
+        scale: 0.85, opacity: 0, duration: 0.9, ease: 'power4.out',
+      });
+    });
+
+    if (!prefersReducedMotion) {
+      document.querySelectorAll('section:not(.hero):not(.intro)').forEach((section) => {
+        gsap.fromTo(section,
+          { clipPath: 'inset(7% 0% 7% 0%)', filter: 'brightness(0.72) saturate(0.88)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            filter: 'brightness(1) saturate(1)',
+            duration: 1.2,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: section, start: 'top 82%', end: 'top 35%', scrub: 0.7 },
+          }
+        );
+      });
+
+      gsap.utils.toArray('.stat-card, .intel-card, .matrix-panel, .feature-block, .college-card, .school-card, .research-card, .life-card, .shenzhen-card').forEach((card) => {
+        gsap.fromTo(card,
+          { boxShadow: '0 0 0 rgba(0,0,0,0)' },
+          {
+            boxShadow: '0 22px 80px rgba(0,0,0,0.38), 0 0 28px rgba(244,200,106,0.08)',
+            duration: 0.8,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: card, start: 'top 84%', toggleActions: 'play none none reverse' },
+          }
+        );
+      });
+    }
+
+    // ========== BIG PIN — SCALE DOWN ON SCROLL ==========
+    gsap.to('.big-pin-text', {
+      scrollTrigger: {
+        trigger: '.big-pin',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1,
+      },
+      scale: 0.4, opacity: 0.3, y: -100, ease: 'none',
+    });
+
+    // ========== STATS — ELASTIC SCALE-IN ==========
+    gsap.set('.stat-card', { scale: 0.3, opacity: 0 });
+    ScrollTrigger.create({
+      trigger: '#stats',
+      start: 'top 80%',
+      onEnter: () => {
+        gsap.to('.stat-card', {
+          scale: 1, opacity: 1, duration: 0.9,
+          stagger: 0.15, ease: 'elastic.out(1, 0.6)',
+        });
+        // Number counting
+        document.querySelectorAll('.stat-num').forEach((el, i) => {
+          const target = parseInt(el.dataset.target);
+          gsap.to(el, {
+            innerText: target,
+            duration: 2.2,
+            delay: 0.3 + i * 0.1,
+            snap: { innerText: 1 },
+            ease: 'power2.out',
+            onUpdate() {
+              const val = Math.round(el.innerText);
+              if (target >= 10000) {
+                el.textContent = (val / 10000).toFixed(1) + '万';
+              } else {
+                el.textContent = val;
+              }
+            },
+            onComplete() {
+              if (target >= 10000) {
+                el.textContent = (target / 10000).toFixed(1) + '万';
+              } else {
+                el.textContent = target;
+              }
+              // Glow pulse
+              gsap.to(el, { textShadow: '0 0 20px rgba(212,168,83,0.4)', duration: 0.3, yoyo: true, repeat: 1 });
+            },
+          });
+        });
+      },
+    });
+
+    // ========== FEATURE BLOCKS — HORIZONTAL SLIDE-IN + CHILD STAGGER ==========
+    const featureBlocks = document.querySelectorAll('.feature-block');
+    featureBlocks.forEach((block, i) => {
+      const fromX = i % 2 === 0 ? -500 : 500;
+      const rotY = i % 2 === 0 ? 15 : -15;
+
+      // Set initial states
+      gsap.set(block, { x: fromX, opacity: 0, rotateY: rotY });
+      gsap.set(block.querySelectorAll('.f-num, .f-tag, h3, p'), { opacity: 0, x: -30 });
+
+      const blockTl = gsap.timeline({
+        scrollTrigger: { trigger: block, start: 'top 80%', toggleActions: 'play none none none' },
+      });
+      blockTl
+        .to(block, { x: 0, rotateY: 0, opacity: 1, duration: 1, ease: 'power4.out' })
+        .to(block.querySelector('.f-num'), { opacity: 1, x: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)' }, '-=0.5')
+        .to(block.querySelector('.f-tag'), { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, '-=0.2')
+        .to(block.querySelector('h3'), { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, '-=0.1')
+        .to(block.querySelector('p'), { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out' }, '-=0.1');
+    });
+
+    // Hover — subtle lift + shadow pulse
+    document.querySelectorAll('.feature-block').forEach(block => {
+      block.addEventListener('mouseenter', () => {
+        gsap.to(block, { scale: 1.02, boxShadow: '0 20px 50px rgba(0,0,0,0.1)', duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+      });
+      block.addEventListener('mouseleave', () => {
+        gsap.to(block, { scale: 1, boxShadow: '0 1px 3px rgba(0,0,0,0.06)', duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+      });
+    });
+
+    // ========== COLLEGE CARDS — 3D FLIP-IN ==========
+    document.querySelectorAll('.college-card').forEach((card, i) => {
+      gsap.set(card, { rotateX: 80, scale: 0.8, opacity: 0 });
+      gsap.set(card.querySelectorAll('.card-accent, .card-num, h4, p'), { opacity: 0 });
+
+      const cardTl = gsap.timeline({
+        scrollTrigger: { trigger: card, start: 'top 82%', toggleActions: 'play none none none' },
+      });
+      cardTl
+        .to(card, { rotateX: 0, scale: 1, opacity: 1, duration: 0.8, ease: 'power3.out' })
+        .to(card.querySelector('.card-accent'), { opacity: 1, width: 50, duration: 0.5, ease: 'power2.out' }, '-=0.4')
+        .to(card.querySelector('.card-num'), { opacity: 1, duration: 0.35 }, '-=0.2')
+        .to(card.querySelector('h4'), { opacity: 1, duration: 0.35 }, '-=0.1')
+        .to(card.querySelector('p'), { opacity: 1, duration: 0.4 }, '-=0.1');
+    });
+
+    // ========== QUOTE — PARALLAX + STAGGER ==========
+    gsap.to('.quote-section .quote-bg', {
+      scrollTrigger:{ trigger:'.quote-section', start:'top bottom', end:'bottom top', scrub:1 },
+      scale:1.5, y: -80, opacity: 0.03,
+    });
+    gsap.from('.quote-section .quote-content', {
+      scrollTrigger:{ trigger:'.quote-section', start:'top 70%' },
+      scale:0.85, opacity:0, duration:1, ease:'power3.out',
+    });
+    // Quote mark floating
+    gsap.to('.quote-mark', {
+      y: -10, duration: 2, repeat: -1, yoyo: true, ease: 'sine.inOut',
+    });
+    // Blockquote text stagger
+    gsap.from('.quote-section blockquote', {
+      scrollTrigger: { trigger: '.quote-section', start: 'top 65%' },
+      y: 30, opacity: 0, duration: 0.8, ease: 'power3.out',
+    });
+    gsap.from('.quote-section .attribution', {
+      scrollTrigger: { trigger: '.quote-section', start: 'top 65%' },
+      y: 20, opacity: 0, duration: 0.6, delay: 0.3, ease: 'power2.out',
+    });
+
+    // ========== GALLERY — DEPTH WALL + MAGNETIC HOVER ==========
+    const galleryItems = gsap.utils.toArray('.gallery-item');
+    gsap.set(galleryItems, {
+      opacity: 0,
+      y: 110,
+      z: -160,
+      rotateX: 18,
+      rotateY: -10,
+      scale: 0.98,
+      transformPerspective: 1200,
+      transformOrigin: 'center center',
+    });
+    gsap.set('.gallery-item .g-caption > *', { y: 20, opacity: 0 });
+
+    const galleryTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.gallery-section',
+        start: 'top 74%',
+        toggleActions: 'play none none none',
+      },
+    });
+    galleryTl
+      .to(galleryItems, {
+        opacity: 1,
+        y: 0,
+        z: 0,
+        rotateX: 0,
+        rotateY: 0,
+        scale: 1,
+        duration: 1,
+        stagger: { each: 0.12, from: 'center' },
+        ease: 'power4.out',
+      })
+      .to('.gallery-item .g-caption > *', {
+        y: 0,
+        opacity: 1,
+        duration: 0.55,
+        stagger: 0.04,
+        ease: 'power2.out',
+      }, '-=0.55');
+
+    galleryItems.forEach((item, i) => {
+      const img = item.querySelector('img');
+      const caption = item.querySelector('.g-caption');
+      gsap.set(img, { scale: 1.06 });
+
+      item.addEventListener('pointermove', (e) => {
+        if (prefersReducedMotion) return;
+        const rect = item.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        item.style.setProperty('--gx', `${px * 100}%`);
+        item.style.setProperty('--gy', `${py * 100}%`);
+        gsap.to(item, {
+          rotateX: (py - 0.5) * -7,
+          rotateY: (px - 0.5) * 8,
+          x: (px - 0.5) * 7,
+          y: (py - 0.5) * 7,
+          scale: 1.025,
+          duration: 0.38,
+          ease: 'power3.out',
+          overwrite: 'auto',
+        });
+        gsap.to(img, {
+          scale: 1.1,
+          x: (0.5 - px) * 12,
+          y: (0.5 - py) * 12,
+          duration: 0.42,
+          ease: 'power3.out',
+          overwrite: 'auto',
+        });
+        gsap.to(caption, { y: -8, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+      });
+
+      item.addEventListener('pointerenter', () => item.classList.add('is-active'));
+      item.addEventListener('pointerleave', () => {
+        item.classList.remove('is-active');
+        gsap.to(item, {
+          rotateX: 0,
+          rotateY: 0,
+          x: 0,
+          y: 0,
+          scale: 1,
+          duration: 0.65,
+          ease: 'elastic.out(1, 0.65)',
+          overwrite: 'auto',
+        });
+        gsap.to(img, {
+          scale: 1.08,
+          x: 0,
+          y: 0,
+          duration: 0.5,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
+        gsap.to(caption, { y: 0, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
+      });
+    });
+
+    // ========== SCHOOLS — BOUNCE-IN ==========
+    gsap.set('.school-card', { scale: 0, opacity: 0 });
+    ScrollTrigger.create({
+      trigger: '.schools-section',
+      start: 'top 78%',
+      onEnter: () => {
+        gsap.to('.school-card', {
+          scale: 1, opacity: 1, duration: 0.8,
+          stagger: 0.1,
+          ease: 'back.out(1.7)',
+        });
+      },
+    });
+
+    // ========== RESEARCH — ALTERNATING SLIDE-IN ==========
+    document.querySelectorAll('.research-card').forEach((card, i) => {
+      const fromX = i % 2 === 0 ? 400 : -400;
+      gsap.set(card, { x: fromX, opacity: 0, scale: 0.9 });
+      gsap.set(card.querySelectorAll('.r-tag, h3, p'), { opacity: 0, x: i % 2 === 0 ? -60 : 60 });
+
+      const rTl = gsap.timeline({
+        scrollTrigger: { trigger: card, start: 'top 82%', toggleActions: 'play none none none' },
+      });
+      rTl
+        .to(card, { x: 0, scale: 1, opacity: 1, duration: 0.8, ease: 'power4.out' })
+        .to(card.querySelector('.r-glow'), { scale: 2, opacity: 0.25, duration: 1, ease: 'power2.out' }, '-=0.4')
+        .to(card.querySelector('.r-tag'), { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, '-=0.2')
+        .to(card.querySelector('h3'), { opacity: 1, x: 0, duration: 0.4, ease: 'power3.out' }, '-=0.1')
+        .to(card.querySelector('p'), { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out' }, '-=0.1');
+    });
+
+    // ========== CAMPUS LIFE — 3D UNFOLD ==========
+    gsap.set('.life-card', { rotateX: 90, opacity: 0, transformOrigin: 'center bottom' });
+    ScrollTrigger.create({
+      trigger: '.life-section',
+      start: 'top 80%',
+      onEnter: () => {
+        gsap.to('.life-card', {
+          rotateX: 0, opacity: 1, duration: 0.9,
+          stagger: 0.1,
+          ease: 'power4.out',
+        });
+      },
+    });
+
+    // ========== MOTTO — CHAR BY CHAR ==========
+    const mottoText = '明德求是　日新自强';
+    const mottoContainer = document.getElementById('motto-text');
+    mottoText.split('').forEach(char => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      span.textContent = char === '\u3000' ? '\u00A0\u00A0' : char;
+      mottoContainer.appendChild(span);
+    });
+    gsap.from('.char', {
+      scrollTrigger:{ trigger:'#motto', start:'top 60%' },
+      opacity:0, y:50, rotationX:-90,
+      duration:0.7, stagger:0.05,
+      ease:'back.out(1.5)',
+    });
+
+    // ========== TIMELINE — LINE DRAW + ITEM SEQUENCE ==========
+    gsap.set('.gold-line', { scaleX: 0, transformOrigin: 'left center' });
+    gsap.set('.timeline-item', { y: 18, opacity: 0 });
+
+    ScrollTrigger.create({
+      trigger: '.timeline-strip',
+      start: 'top 80%',
+      onEnter: () => {
+        // Gold line draws across
+        gsap.to('.gold-line', { scaleX: 1, duration: 0.8, ease: 'power3.inOut' });
+        // Items appear sequentially
+        gsap.to('.timeline-item', {
+          y: 0, opacity: 1, duration: 0.65,
+          stagger: 0.16, ease: 'power3.out',
+        });
+        // Each item's children stagger
+        document.querySelectorAll('.timeline-item').forEach((item, i) => {
+          gsap.set(item.querySelectorAll('.year, .event'), { opacity: 0, y: 8 });
+          gsap.to(item.querySelector('.year'), {
+            opacity: 1, y: 0, duration: 0.5, delay: 0.4 + i * 0.2, ease: 'back.out(1.5)',
+          });
+          gsap.to(item.querySelector('.event'), {
+            opacity: 1, y: 0, duration: 0.4, delay: 0.55 + i * 0.2, ease: 'power2.out',
+          });
+        });
+      },
+    });
+
+    // ========== FOOTER HEART ==========
+    gsap.to('footer .heart', {
+      scale:1.3, duration:0.8,
+      repeat:-1, yoyo:true, ease:'power1.inOut',
+    });
+
+    // ========== LIGHTBOX ==========
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCaption = document.getElementById('lb-caption');
+    const lbCounter = document.getElementById('lb-counter');
+    let lbIndex = 0;
+
+    // All SUSTech images from Wikimedia Commons + their Chinese captions
+    const photos = [
+      { file: 'Arial%20PANO%20of%20Southern%20University%20of%20Science%20and%20Technology.jpg', caption: '校园全景航拍 · 大沙河畔的学术绿洲' },
+      { file: 'College%20of%20Science%20Building%20of%20Southern%20University%20of%20Science%20and%20Technology%20202205.jpg', caption: '理学院与正门 · 现代化建筑地标' },
+      { file: 'Name%20Stone%20of%20SUSTech.jpg', caption: '校名石 · 南方科技大学' },
+      { file: 'Shenzhen%20Southern%20University%20of%20Science%20and%20Technology%20Campus%20(1).jpg', caption: '校园建筑 · 现代与自然交融' },
+      { file: 'Sunset%20of%20Shenzhen%20Southern%20University%20of%20Science%20and%20Technology%20Campus.jpg', caption: '校园日落 · 暮色中的知识殿堂' },
+      { file: 'Arial%20PANO%20of%20Southern%20University%20of%20Science%20and%20Technology%20and%20Tanglang%20Region%20at%20night.jpg', caption: '校园夜景全景 · 灯火璀璨' },
+      { file: 'Main%20gate%20of%20the%20South%20University%20of%20Science%20and%20Technology2.jpg', caption: '学校正门 · 庄严大气' },
+      { file: 'Night%20of%20SUSTech.jpg', caption: '南科之夜 · 静谧校园' },
+      { file: 'Shenzhen%20Southern%20University%20of%20Science%20and%20Technology%20Campus%20(2).jpg', caption: '校园建筑群 · 错落有致' },
+      { file: 'Shenzhen%20Southern%20University%20of%20Science%20and%20Technology%20Campus%20(3).jpg', caption: '校园风光 · 山水之间' },
+      { file: 'Sunset%20of%20SUSTech%2001.jpg', caption: '校园晚霞 · 金色余晖' },
+      { file: 'Lakeside%20living%20area%20of%20SUSTech%20in%20the%20dusk.jpg', caption: '湖畔生活区 · 暮色时分' },
+      { file: 'Faculty%20Research%20Building%202%20of%20the%20SUSTech1.jpg', caption: '科研楼 · 学术前沿' },
+      { file: 'Phase%202%20Buildings%20of%20SUSTech%202019.3.jpg', caption: '二期建筑 · 不断生长' },
+      { file: 'SUSTech%20before%20the%20typhoon.jpg', caption: '台风前夕 · 天空壮阔' },
+    ];
+
+    function openLightbox(index) {
+      lbIndex = index;
+      updateLightbox();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      gsap.killTweensOf([lb, lbImg, lbCaption, lbCounter, '.lb-nav', '.lb-close']);
+      gsap.fromTo(lb, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: 'power2.out' });
+      gsap.fromTo(lbImg,
+        { opacity: 0, scale: 0.82, rotateX: 8, filter: 'blur(14px)' },
+        { opacity: 1, scale: 1, rotateX: 0, filter: 'blur(0px)', duration: 0.6, ease: 'power4.out' }
+      );
+      gsap.fromTo([lbCaption, lbCounter, '.lb-nav', '.lb-close'],
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.38, delay: 0.16, stagger: 0.04, ease: 'power2.out' }
+      );
+    }
+
+    function closeLightbox() {
+      gsap.killTweensOf([lb, lbImg, lbCaption, lbCounter, '.lb-nav', '.lb-close']);
+      gsap.to([lbCaption, lbCounter, '.lb-nav', '.lb-close'], { opacity: 0, y: 8, duration: 0.18, ease: 'power2.in' });
+      gsap.to(lbImg, { opacity: 0, scale: 0.9, filter: 'blur(8px)', duration: 0.25, ease: 'power2.in' });
+      gsap.to(lb, {
+        opacity: 0,
+        duration: 0.3,
+        delay: 0.06,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          lb.classList.remove('open');
+          document.body.style.overflow = '';
+        },
+      });
+    }
+
+    function updateLightbox() {
+      const p = photos[lbIndex];
+      lbImg.src = `https://commons.wikimedia.org/wiki/Special:FilePath/${p.file}?width=1600`;
+      lbImg.alt = p.caption;
+      lbCaption.textContent = p.caption;
+      lbCounter.textContent = `${lbIndex + 1} / ${photos.length}`;
+    }
+
+    function swapPhoto(direction) {
+      gsap.to(lbImg, {
+        opacity: 0,
+        x: direction * -80,
+        rotateY: direction * -10,
+        filter: 'blur(10px)',
+        duration: 0.2,
+        ease: 'power2.in',
+        onComplete: () => {
+          updateLightbox();
+          gsap.fromTo(lbImg,
+            { opacity: 0, x: direction * 80, rotateY: direction * 10, scale: 0.96, filter: 'blur(10px)' },
+            { opacity: 1, x: 0, rotateY: 0, scale: 1, filter: 'blur(0px)', duration: 0.45, ease: 'power4.out' }
+          );
+          gsap.fromTo([lbCaption, lbCounter], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' });
+        },
+      });
+    }
+
+    function nextPhoto() { lbIndex = (lbIndex + 1) % photos.length; swapPhoto(1); }
+    function prevPhoto() { lbIndex = (lbIndex - 1 + photos.length) % photos.length; swapPhoto(-1); }
+
+    // Click gallery images to open lightbox
+    document.querySelectorAll('.gallery-item img').forEach((img, i) => {
+      img.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const galleryItems = document.querySelectorAll('.gallery-item img');
+        const idx = Array.from(galleryItems).indexOf(img);
+        openLightbox(Math.min(idx, photos.length - 1));
+      });
+    });
+
+    // Also click on the gallery item itself
+    document.querySelectorAll('.gallery-item').forEach((item, i) => {
+      item.addEventListener('click', () => openLightbox(Math.min(i, photos.length - 1)));
+    });
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-next').addEventListener('click', nextPhoto);
+    document.getElementById('lb-prev').addEventListener('click', prevPhoto);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextPhoto();
+      if (e.key === 'ArrowLeft') prevPhoto();
+    });
+
+    console.log('🏛️  南方科技大学 · 探索新起点 · GSAP 呈现');
+  </script>
+</body>
+</html>
